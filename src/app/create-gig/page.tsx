@@ -297,6 +297,9 @@ function CreateGigClient() {
               {categoryFields.map((field: DynamicFieldDef) => (
                 <div key={field.key}>
                   <Label>{field.label} {field.extraPrice && !isQuantityField(field) ? `(+$${field.extraPrice})` : ''}</Label>
+                  {field.type === 'text' && (
+                    <Input type="text" value={String(formData[field.key] ?? '')} onChange={(e) => handleSmartFieldChange(field.key, e.target.value)} placeholder={field.key === 'model' ? 'Ej: Spark, Logan, NMAX' : ''} className="mt-1" />
+                  )}
                   {field.type === 'number' && (
                     <Input type="number" min={isQuantityField(field) ? 1 : 0} value={String(formData[field.key] ?? (isQuantityField(field) ? 1 : ''))} onChange={(e) => handleSmartFieldChange(field.key, isQuantityField(field) ? Math.max(1, parseInt(e.target.value, 10) || 1) : e.target.value)} className="mt-1" />
                   )}
