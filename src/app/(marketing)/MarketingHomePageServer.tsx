@@ -140,7 +140,8 @@ const loadMarketingHomeData = unstable_cache(
     console.error('Failed to load popular gigs:', e);
   }
 
-  const testimonials = [
+  // Real recent positive reviews, fallback to curated static
+  let testimonials = [
     {
       quote:
         'Encontré una plomera excelente en 20 minutos. El trabajo quedó perfecto y el pago fue seguro con Wompi.',
@@ -170,6 +171,49 @@ const loadMarketingHomeData = unstable_cache(
       city: 'Cali',
     },
   ];
+
+  try {
+    const recentReviews = await prisma.review.findMany({
+      where: {
+        rating: { gte: 4 },
+        comment: { not: null },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 8,
+      select: {
+        rating: true,
+        comment: true,
+        reviewer: {
+          select: {
+            name: true,
+            city: true,
+          },
+        },
+        seller: {
+          select: {
+            businessName: true,
+            name: true,
+          },
+        },
+      },
+    });
+
+    const mapped = recentReviews
+      .filter((r) => r.comment && r.comment.trim().length > 20)
+      .slice(0, 4)
+      .map((r) => ({
+        quote: r.comment!.trim(),
+        name: r.reviewer?.name || 'Cliente',
+        role: r.seller?.businessName || r.seller?.name || 'Profesional',
+        city: r.reviewer?.city || undefined,
+      }));
+
+    if (mapped.length >= 2) {
+      testimonials = mapped;
+    }
+  } catch (e) {
+    console.error('Failed to load real testimonials, using static:', e);
+  }
 
   return {
     categories: popularCategories,
