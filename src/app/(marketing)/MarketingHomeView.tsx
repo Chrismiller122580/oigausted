@@ -45,7 +45,7 @@ export function MarketingHomeView({
       <MarketingHomeWelcome />
       <HomeNavbar />
       <main className="min-w-0">
-        <HomeHero />
+        <HomeHero stats={stats} />
         <CategoriesSection categories={categories} />
         <StatsAndPopular stats={stats} popularGigs={popularGigs} />
         <MarketingHomeBelowFold testimonials={testimonials} />
