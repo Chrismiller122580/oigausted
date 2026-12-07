@@ -13,6 +13,8 @@ import { StarRating } from "@/components/ui/star-rating"
 import { UserAvatar } from "@/components/ui/user-avatar"
 import { formatGigLocation } from "@/lib/gig-location"
 import { cn } from "@/lib/utils"
+import { usePlatformConfig } from "@/components/providers/PlatformConfigProvider"
+import { BRAND_NAME } from "@/lib/brand"
 
 interface Gig {
   id: string
@@ -64,6 +66,8 @@ export default function GigCard({
 }) {
   const router = useRouter()
   const { data: session } = useSession()
+  const { config } = usePlatformConfig()
+  const siteName = config?.siteName || BRAND_NAME
 
   const sellerName =
     gig.seller?.name ||
@@ -99,7 +103,7 @@ export default function GigCard({
         <div
           className={cn(
             "relative w-full overflow-hidden",
-            compact ? "h-32" : "h-48",
+            compact ? "h-32" : "h-40 sm:h-48",
             "bg-gradient-to-br from-orange-50 via-amber-50/80 to-slate-100",
             "dark:from-orange-950/50 dark:via-slate-900 dark:to-slate-950",
           )}
@@ -129,7 +133,7 @@ export default function GigCard({
         </div>
       </Link>
 
-      <CardHeader className="pt-4">
+      <CardHeader className="pt-3 sm:pt-4">
         <Link href={gigHref} className="hover:underline underline-offset-2">
           <CardTitle className="line-clamp-2 text-foreground">{gig.title}</CardTitle>
         </Link>
@@ -198,10 +202,10 @@ export default function GigCard({
           </button>
         </div>
       </CardHeader>
-      <CardContent className="pb-3">
-        <p className="text-muted-foreground line-clamp-3 mb-4">{gig.description}</p>
+      <CardContent className="pb-2 sm:pb-3">
+        <p className="text-muted-foreground line-clamp-2 sm:line-clamp-3 mb-3 sm:mb-4">{gig.description}</p>
         <div className="flex justify-between items-center gap-2 flex-wrap">
-          <span className="text-2xl sm:text-3xl font-bold text-orange-700 dark:text-orange-400 tabular-nums">
+          <span className="text-xl sm:text-2xl font-bold text-orange-700 dark:text-orange-400 tabular-nums">
             ${gig.price.toLocaleString("es-CO")}
           </span>
           <div className="flex items-center gap-2 flex-wrap justify-end">
@@ -221,7 +225,7 @@ export default function GigCard({
               </div>
             )}
             {gig.category && (
-              <span className="text-xs bg-orange-50/90 text-orange-800 dark:bg-orange-950/40 dark:text-orange-200 px-2.5 py-1 rounded-full flex items-center gap-1.5 ring-1 ring-orange-100/80 dark:ring-orange-900/40 max-w-[11rem]">
+              <span className="text-xs bg-orange-50/90 text-orange-800 dark:bg-orange-950/40 dark:text-orange-200 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full flex items-center gap-1.5 ring-1 ring-orange-100/80 dark:ring-orange-900/40 max-w-[9rem] sm:max-w-[11rem]">
                 <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/90 ring-1 ring-black/5 dark:bg-white/90 dark:ring-white/15">
                   <CategoryIcon name={gig.category} className="h-4 w-4 object-contain" />
                 </span>
@@ -236,6 +240,7 @@ export default function GigCard({
           "border-t border-orange-100/60 dark:border-orange-950/40",
           "bg-gradient-to-t from-orange-50/50 via-muted/30 to-transparent",
           "dark:from-orange-950/20 dark:via-muted/20",
+          "py-2 sm:py-3",
           mode === 'network' && 'flex flex-col gap-2',
         )}
       >
@@ -279,7 +284,7 @@ export default function GigCard({
               </Button>
             </Link>
             {showChatButton && (
-              <StartInquiryButton gigId={gig.id} fullWidth size="sm" label="Chatear en OigaGIG" />
+              <StartInquiryButton gigId={gig.id} fullWidth size="sm" label={`Chatear en ${siteName}`} />
             )}
           </div>
         )}
