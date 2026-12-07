@@ -14,6 +14,8 @@ import { getAuthCallbackUrl } from '@/lib/getAuthCallbackUrl';
 import { getPostLoginRedirectPath } from '@/lib/session';
 import TurnstileWidget from '@/components/security/TurnstileWidget';
 import Logo from '@/components/common/Logo';
+import { usePlatformConfig } from '@/components/providers/PlatformConfigProvider';
+import { BRAND_NAME } from '@/lib/brand';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -27,6 +29,8 @@ export default function LoginPage() {
   const [turnstileSiteKey, setTurnstileSiteKey] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const router = useRouter();
+  const { config } = usePlatformConfig();
+  const siteName = config?.siteName || BRAND_NAME;
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -208,7 +212,7 @@ export default function LoginPage() {
           <CardTitle className="text-2xl font-bold text-foreground">
             Bienvenido de nuevo
           </CardTitle>
-          <p className="text-sm text-muted-foreground mt-1">Inicia sesión en OigaGIG</p>
+          <p className="text-sm text-muted-foreground mt-1">Inicia sesión en {siteName}</p>
         </CardHeader>
 
         <CardContent className="relative z-10">
