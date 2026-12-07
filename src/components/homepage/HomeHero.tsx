@@ -15,7 +15,16 @@ const trustIcons = {
 
 const heroBackgroundImages = heroCollageImages.slice(0, 4);
 
-export function HomeHero() {
+interface HomeHeroProps {
+  stats?: {
+    gigs: number;
+    reviews: number;
+    cities: number;
+    sellers: number;
+  };
+}
+
+export function HomeHero({ stats }: HomeHeroProps = {}) {
   return (
     <section
       className="relative overflow-hidden text-white max-w-[100vw]"
@@ -66,9 +75,32 @@ export function HomeHero() {
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-white/90 mb-6 max-w-2xl mx-auto">
             Bucaramanga • Bogotá • Medellín • Cali • Toda Colombia • Pagos seguros con Wompi
           </p>
+
+          {stats && (stats.gigs > 0 || stats.reviews > 0 || stats.cities > 0) && (
+            <div className="mb-6 flex flex-wrap justify-center gap-3 sm:gap-5 text-sm">
+              {stats.gigs > 0 && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 backdrop-blur-sm border border-white/15">
+                  <span className="font-semibold tabular-nums">{stats.gigs.toLocaleString('es-CO')}</span>
+                  <span className="text-white/80">servicios</span>
+                </span>
+              )}
+              {stats.reviews > 0 && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 backdrop-blur-sm border border-white/15">
+                  <span className="font-semibold tabular-nums">{stats.reviews.toLocaleString('es-CO')}</span>
+                  <span className="text-white/80">reseñas</span>
+                </span>
+              )}
+              {stats.cities > 0 && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 backdrop-blur-sm border border-white/15">
+                  <span className="font-semibold tabular-nums">{stats.cities.toLocaleString('es-CO')}</span>
+                  <span className="text-white/80">ciudades</span>
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="mx-auto max-w-2xl mb-8 rounded-2xl bg-white/10 backdrop-blur-md p-3 sm:p-4 border border-white/20 shadow-2xl">
