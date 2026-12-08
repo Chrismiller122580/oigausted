@@ -27,6 +27,7 @@ interface Gig {
   isActive?: boolean
   city?: string | null
   isRemote?: boolean | null
+  instantBook?: boolean | null
   viewCount?: number | null
   likeCount?: number | null
   seller?: {
@@ -223,6 +224,11 @@ export default function GigCard({
                   </span>
                 )}
               </div>
+            )}
+            {gig.instantBook && (
+              <span className="text-[10px] bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200 px-2 py-0.5 rounded-full font-medium ring-1 ring-emerald-100/80">
+                Reserva instantánea
+              </span>
             )}
             {gig.category && (
               <span className="text-xs bg-orange-50/90 text-orange-800 dark:bg-orange-950/40 dark:text-orange-200 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full flex items-center gap-1.5 ring-1 ring-orange-100/80 dark:ring-orange-900/40 max-w-[9rem] sm:max-w-[11rem]">
