@@ -8,6 +8,7 @@ import BuyGigConfirmDialog from '@/components/gigs/BuyGigConfirmDialog'
 import { useBuyGigConfirm } from '@/hooks/useBuyGigConfirm'
 import { isQuantityField } from '@/lib/order-price'
 import { parseJsonArrayField } from '@/lib/utils'
+import { Input } from '@/components/ui/input'
 
 type Props = {
   gigId: string
@@ -16,6 +17,8 @@ type Props = {
   sellerId: string
   isActive: boolean
   quantityLabel?: string | null
+  instantBook?: boolean
+  isRemote?: boolean
 }
 
 export default function GigDetailActions({
@@ -25,6 +28,8 @@ export default function GigDetailActions({
   sellerId,
   isActive,
   quantityLabel,
+  instantBook = false,
+  isRemote = false,
 }: Props) {
   const { data: session } = useSession()
   const userId = session?.user?.id
@@ -33,6 +38,7 @@ export default function GigDetailActions({
   const [loadedLabel, setLoadedLabel] = useState<string | null>(quantityLabel || null)
   const [quantity, setQuantity] = useState(1)
   const [saved, setSaved] = useState(false)
+  const [address, setAddress] = useState('')
   const label = loadedLabel || quantityLabel || null
 
   useEffect(() => {
@@ -78,6 +84,18 @@ export default function GigDetailActions({
     })
   }
 
+  const handleInstantBook = () => {
+    if (!isRemote && !address.trim()) {
+      alert('Ingresa la dirección del servicio para continuar.')
+      return
+    }
+    const params = new URLSearchParams()
+    if (hasQuantity) params.set('qty', String(units))
+    if (!isRemote && address.trim()) params.set('address', address.trim())
+    const qs = params.toString()
+    window.location.href = `/checkout/${gigId}${qs ? `?${qs}` : ''}`
+  }
+
   if (isOwnGig) {
     return (
       <div className="bg-amber-50 border border-amber-200 text-amber-700 p-6 rounded-3xl mb-8 text-center font-medium">
@@ -88,6 +106,29 @@ export default function GigDetailActions({
 
   return (
     <div className="space-y-3 mb-8">
+      {instantBook && (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+          <p className="text-sm font-semibold text-emerald-800 mb-1">Reserva instantánea</p>
+          <p className="text-xs text-emerald-700 mb-3">Paga ahora. No necesitas chatear primero.</p>
+          {!isRemote && (
+            <Input
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="Dirección del servicio"
+              className="mb-3"
+            />
+          )}
+          <Button
+            onClick={handleInstantBook}
+            size="lg"
+            className="w-full py-7 text-lg bg-emerald-600 hover:bg-emerald-700 rounded-3xl font-semibold"
+            disabled={!isActive}
+          >
+            Reservar ahora
+          </Button>
+        </div>
+      )}
+
       {hasQuantity && (
         <div className="rounded-2xl border bg-muted/40 p-4">
           <p className="text-sm font-medium mb-3">{label}</p>
@@ -131,9 +172,9 @@ export default function GigDetailActions({
         disabled={!isActive}
       >
         {!isActive ? 'Servicio pausado' : 'Comprar ahora'}
-        </Button>
-        <Button type="button" variant="outline" onClick={toggleSave} className="w-full">
-          {saved ? 'Guardado' : 'Guardar'}
+      </Button>
+      <Button type="button" variant="outline" onClick={toggleSave} className="w-full">
+        {saved ? 'Guardado' : 'Guardar'}
       </Button>
       {isActive && (
         <StartInquiryButton
