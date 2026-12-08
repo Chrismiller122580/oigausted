@@ -158,7 +158,8 @@ export async function POST(req: NextRequest) {
       addons = [], 
       completionTime = "2-5 días",
       city,
-      isRemote
+      isRemote,
+      instantBook
     } = body;
 
     if (!title || !category || !price) {
@@ -197,6 +198,7 @@ export async function POST(req: NextRequest) {
         latitude: pin.latitude,
         longitude: pin.longitude,
         isRemote: Boolean(isRemote),
+        instantBook: Boolean(instantBook),
     }
 
     let gig
