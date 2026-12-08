@@ -54,6 +54,7 @@ function CreateGigClient() {
   const [gigLatitude, setGigLatitude] = useState<number | null>(null);
   const [gigLongitude, setGigLongitude] = useState<number | null>(null);
   const [isRemote, setIsRemote] = useState(false);
+  const [instantBook, setInstantBook] = useState(false);
   const [loadingGig, setLoadingGig] = useState(false);
   const [saleDocsEnabled, setSaleDocsEnabled] = useState(false);
   const [saleDocsPrice, setSaleDocsPrice] = useState(SALE_DOCS_DEFAULT_PRICE);
@@ -129,6 +130,7 @@ function CreateGigClient() {
       setGigLatitude(gig.latitude ?? null);
       setGigLongitude(gig.longitude ?? null);
       setIsRemote(gig.isRemote ?? false);
+      setInstantBook(Boolean(gig.instantBook));
       setFormData(restoreGigFieldValues(parseJsonArrayField<DynamicFieldDef>(gig.fields)));
     } catch {
       toast.error('Error cargando el servicio para editar');
@@ -222,6 +224,7 @@ function CreateGigClient() {
       latitude: gigLatitude,
       longitude: gigLongitude,
       isRemote,
+      instantBook,
     };
     try {
       const res = await fetch(isEditing && editId ? `/api/gigs/${editId}` : '/api/gigs', {
@@ -428,6 +431,10 @@ function CreateGigClient() {
             <label className="flex items-center gap-3">
               <input type="checkbox" checked={isRemote} onChange={(e) => setIsRemote(e.target.checked)} className="w-4 h-4" />
               Este servicio se puede realizar de forma remota / online
+            </label>
+            <label className="flex items-center gap-3">
+              <input type="checkbox" checked={instantBook} onChange={(e) => setInstantBook(e.target.checked)} className="w-4 h-4" />
+              Permitir reserva instantánea (el comprador paga sin chatear primero)
             </label>
             {!isRemote && (
               <Input value={gigLocation} onChange={(e) => { setGigLocation(e.target.value); setGigLatitude(null); setGigLongitude(null); }} placeholder="Ej: Calle 45 #23-12, Bucaramanga" />
