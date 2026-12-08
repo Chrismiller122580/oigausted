@@ -252,6 +252,7 @@ model Gig {
   latitude        Float?
   longitude       Float?
   isRemote        Boolean? @default(false)
+  instantBook     Boolean? @default(false)
 }
 
 model GigLike {
