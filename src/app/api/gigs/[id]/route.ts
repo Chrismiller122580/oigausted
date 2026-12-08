@@ -152,7 +152,8 @@ export async function PUT(
       city,
       latitude,
       longitude,
-      isRemote
+      isRemote,
+      instantBook
     } = body;
 
     const blocked = listingContactRejection({ title, description, fields, addons })
@@ -185,6 +186,7 @@ export async function PUT(
         ...(latitude !== undefined && { latitude: latitude != null ? Number(latitude) : null }),
         ...(longitude !== undefined && { longitude: longitude != null ? Number(longitude) : null }),
         ...(isRemote !== undefined && { isRemote: Boolean(isRemote) }),
+        ...(instantBook !== undefined && { instantBook: Boolean(instantBook) }),
     }
 
     let updated
