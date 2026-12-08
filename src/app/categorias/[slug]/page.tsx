@@ -57,7 +57,7 @@ export async function generateMetadata({
   })
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ slug: string }>) }) {
+export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const categories = await getCategories()
   const category = slugToCategory(slug, categories)
@@ -123,7 +123,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
             {citiesWithGigs.map((city) => (
               <Link
                 key={city}
-                href `/categorias/${slug}/${categoryToSlug(city)}`
+                href={`/categorias/${slug}/${categoryToSlug(city)}`}
                 className="px-3 py-1.5 rounded-full border border-gray-200 text-sm hover:border-orange-400 hover:text-orange-600 transition"
               >
                 {city} ({cityCounts.get(city)})
@@ -132,7 +132,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
             {MAJOR_CITIES.filter((c) => !cityCounts.has(c)).map((city) => (
               <Link
                 key={city}
-                href `/categorias/${slug}/${categoryToSlug(city)}`
+                href={`/categorias/${slug}/${categoryToSlug(city)}`}
                 className="px-3 py-1.5 rounded-full border border-dashed border-gray-200 text-sm text-gray-400 hover:border-orange-300 hover:text-orange-500 transition"
               >
                 {city}
@@ -156,7 +156,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           {gigs.map((gig) => (
             <Link
               key={gig.id}
-              href `/gigs/${gig.id}`
+              href={`/gigs/${gig.id}`}
               className="block rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:border-orange-300 transition group"
             >
               {gig.imageUrl && (
@@ -188,7 +188,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
       <div className="mt-10 text-center">
         <Link
-          href `/gigs?categoria=${encodeURIComponent(category)}`
+          href={`/gigs?categoria=${encodeURIComponent(category)}`}
           className="inline-block px-6 py-3 rounded-lg bg-orange-500 text-white font-medium hover:bg-orange-600 transition"
         >
           Ver todos en /gigs
