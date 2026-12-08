@@ -65,7 +65,7 @@ export async function generateMetadata({
   })
 }
 
-export default async function CategoryCityPage({ params }: { params: Promise<{ slug: string; ciudad: string }>) }) {
+export default async function CategoryCityPage({ params }: { params: Promise<{ slug: string; ciudad: string }> }) {
   const { slug, ciudad } = await params
   const categories = await getCategories()
   const category = slugToCategory(slug, categories)
@@ -108,7 +108,7 @@ export default async function CategoryCityPage({ params }: { params: Promise<{ s
         <span className="mx-2">/</span>
         <Link href="/gigs" className="hover:text-orange-500">Servicios</Link>
         <span className="mx-2">/</span>
-        <Link href `/categorias/${slug}` className="hover:text-orange-500">{category}</Link>
+        <Link href={`/categorias/${slug}`} className="hover:text-orange-500">{category}</Link>
         <span className="mx-2">/</span>
         <span className="text-gray-800">{cityLabel}</span>
       </nav>
@@ -130,7 +130,7 @@ export default async function CategoryCityPage({ params }: { params: Promise<{ s
             Todavía no hay gigs de {category.toLowerCase()} en {cityLabel}.
           </p>
           <p className="text-gray-400 text-sm mt-2">
-            <Link href `/categorias/${slug}` className="text-orange-500 hover:underline">
+            <Link href={`/categorias/${slug}`} className="text-orange-500 hover:underline">
               Ver {category.toLowerCase()} en otras ciudades
             </Link>
           </p>
@@ -140,7 +140,7 @@ export default async function CategoryCityPage({ params }: { params: Promise<{ s
           {gigs.map((gig) => (
             <Link
               key={gig.id}
-              href `/gigs/${gig.id}`
+              href={`/gigs/${gig.id}`}
               className="block rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:border-orange-300 transition group"
             >
               {gig.imageUrl && (
@@ -172,13 +172,13 @@ export default async function CategoryCityPage({ params }: { params: Promise<{ s
 
       <div className="mt-10 flex flex-wrap gap-3 justify-center">
         <Link
-          href `/categorias/${slug}`
+          href={`/categorias/${slug}`}
           className="inline-block px-6 py-3 rounded-lg border border-gray-200 text-gray-700 font-medium hover:border-orange-400 transition"
         >
           Ver {category} en todo Colombia
         </Link>
         <Link
-          href `/gigs?categoria=${encodeURIComponent(category)}&ciudad=${encodeURIComponent(cityLabel)}`
+          href={`/gigs?categoria=${encodeURIComponent(category)}&ciudad=${encodeURIComponent(cityLabel)}`}
           className="inline-block px-6 py-3 rounded-lg bg-orange-500 text-white font-medium hover:bg-orange-600 transition"
         >
           Ver en /gigs
