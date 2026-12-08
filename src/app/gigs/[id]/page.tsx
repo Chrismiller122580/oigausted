@@ -251,6 +251,8 @@ export default async function GigDetailPage({ params }: PageProps) {
                 sellerId={gig.sellerId}
                 isActive={gig.isActive}
                 quantityLabel={quantityLabel}
+                instantBook={Boolean(gig.instantBook)}
+                isRemote={Boolean(gig.isRemote)}
               />
 
               {gig.seller && (
