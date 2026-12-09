@@ -17,7 +17,7 @@ export function BuyerLandingCTA({ userState, className }: BuyerLandingCTAProps) 
         <Button asChild size="lg" className={cn(brandButtonClass, 'font-semibold h-12 px-8 rounded-xl')}>
           <Link href="/gigs">Buscar servicios</Link>
         </Button>
-        <Button asChild variant="outline" size="lg" className="h-12 px-8 rounded-xl font-semibold">
+        <Button asChild variant="outline" size="lg" className="h-12 px-8 rounded-xl font-semibold bg-white text-orange-700 border-white hover:bg-orange-50 hover:text-orange-800">
           <Link href="/buyer">Ir a mi panel</Link>
         </Button>
       </div>
@@ -30,7 +30,7 @@ export function BuyerLandingCTA({ userState, className }: BuyerLandingCTAProps) 
         <Button asChild size="lg" className={cn(brandButtonClass, 'font-semibold h-12 px-8 rounded-xl')}>
           <Link href="/gigs">Buscar servicios</Link>
         </Button>
-        <Button asChild variant="outline" size="lg" className="h-12 px-8 rounded-xl font-semibold">
+        <Button asChild variant="outline" size="lg" className="h-12 px-8 rounded-xl font-semibold bg-white text-orange-700 border-white hover:bg-orange-50 hover:text-orange-800">
           <Link href={userState === 'admin' ? '/admin' : '/seller'}>
             {userState === 'admin' ? 'Ir al panel admin' : 'Ir a mi panel de vendedor'}
           </Link>
@@ -44,7 +44,7 @@ export function BuyerLandingCTA({ userState, className }: BuyerLandingCTAProps) 
       <Button asChild size="lg" className={cn(brandButtonClass, 'font-semibold h-12 px-8 rounded-xl')}>
         <Link href="/signup?role=buyer">Registrarme gratis</Link>
       </Button>
-      <Button asChild variant="outline" size="lg" className="h-12 px-8 rounded-xl font-semibold">
+      <Button asChild variant="outline" size="lg" className="h-12 px-8 rounded-xl font-semibold bg-white text-orange-700 border-white hover:bg-orange-50 hover:text-orange-800">
         <Link href="/gigs">Explorar servicios</Link>
       </Button>
     </div>
