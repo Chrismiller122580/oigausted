@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import MapsPollutionNuke from '@/components/maps/MapsPollutionNuke';
+import AddressAutocomplete from '@/components/maps/AddressAutocomplete';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -852,44 +853,15 @@ export default function CheckoutPage() {
             <div className="bg-muted p-6 rounded-2xl">
               <p className="font-semibold text-foreground mb-1">¿Dónde se realizará el servicio? <span className="text-xs font-normal text-muted-foreground">(recomendado)</span></p>
               <p className="text-xs text-muted-foreground mb-4">Opcional: puedes dejarlo en blanco y coordinar la dirección exacta por chat después de confirmar el pedido.</p>
-              <div className="flex gap-2 items-center">
-                <input
-                  type="text"
-                  value={serviceAddress}
-                  onChange={(e) => setServiceAddress(e.target.value)}
-                  placeholder="Dirección donde se hará el trabajo (ej: Calle 45, Bucaramanga)"
-                  className="flex-1 border rounded-xl px-4 py-3"
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!navigator.geolocation) {
-                      toast.error("Tu navegador no soporta geolocalización.");
-                      return;
-                    }
-                    navigator.geolocation.getCurrentPosition(
-                      (pos) => {
-                        const lat = pos.coords.latitude;
-                        const lng = pos.coords.longitude;
-                        setServiceLatitude(lat);
-                        setServiceLongitude(lng);
-                        if (!serviceAddress) {
-                          setServiceAddress(`Ubicación actual (${lat.toFixed(4)}, ${lng.toFixed(4)})`);
-                        }
-                      },
-                      () => toast.error("No pudimos obtener tu ubicación.")
-                    );
-                  }}
-                  className="px-4 py-5 border border-border rounded-2xl text-sm hover:bg-muted flex items-center justify-center gap-1.5 whitespace-nowrap"
-                  title="Usar mi ubicación actual"
-                >
-                  <MapPin className="h-4 w-4" />
-                  Mi ubicación
-                </button>
-              </div>
-              <p className="text-xs text-muted-foreground mt-2">
-                El vendedor podrá ver esta información. Usa el botón de ubicación o escribe una dirección aproximada.
-              </p>
+              <AddressAutocomplete
+                value={serviceAddress}
+                onChange={(address, lat, lng) => {
+                  setServiceAddress(address);
+                  if (typeof lat === 'number') setServiceLatitude(lat);
+                  if (typeof lng === 'number') setServiceLongitude(lng);
+                }}
+                placeholder="Dirección donde se hará el trabajo (ej: Calle 45, Bucaramanga)"
+              />
               {gig?.seller?.serviceRadiusKm && (
                 <p className="text-[11px] text-orange-600 mt-1 font-medium">
                   Este vendedor suele atender hasta {gig.seller.serviceRadiusKm} km desde su ubicación.
