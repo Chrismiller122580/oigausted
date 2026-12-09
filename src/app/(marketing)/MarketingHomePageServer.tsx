@@ -211,7 +211,7 @@ const loadMarketingHomeData = unstable_cache(
         quote: (r.comment || '').trim(),
         name: r.reviewer?.name || 'Cliente',
         role: r.seller?.businessName || r.seller?.name || 'Profesional',
-        city: r.reviewer?.city || undefined,
+        city: r.reviewer?.city || 'Colombia',
       }));
 
     if (mapped.length >= 2) {
