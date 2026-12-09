@@ -33,6 +33,7 @@ const publicGigSelect = {
   latitude: true,
   longitude: true,
   isRemote: true,
+  instantBook: true,
   viewCount: true,
   likeCount: true,
   seller: {
@@ -76,6 +77,7 @@ export type PublicGigDetail = {
   sellerId: string
   city: string | null
   isRemote: boolean | null
+  instantBook: boolean | null
   viewCount: number
   likeCount: number
   seller: {
@@ -142,6 +144,7 @@ function formatGigDetail(
     sellerId: string
     city?: string | null
     isRemote?: boolean | null
+    instantBook?: boolean | null
     viewCount?: number
     likeCount?: number
     seller: PublicGigDetail['seller']
@@ -172,6 +175,7 @@ function formatGigDetail(
     sellerId: gig.sellerId,
     city: sanitizeStoredCity(gig.city) ?? publicSellerCity(gig.seller),
     isRemote: gig.isRemote ?? null,
+    instantBook: (gig as { instantBook?: boolean | null }).instantBook ?? null,
     viewCount: Number((gig as { viewCount?: number }).viewCount ?? 0),
     likeCount: Number((gig as { likeCount?: number }).likeCount ?? 0),
     seller,
