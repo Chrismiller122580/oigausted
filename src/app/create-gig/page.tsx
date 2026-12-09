@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import MapsPollutionNuke from '@/components/maps/MapsPollutionNuke';
+import AddressAutocomplete from '@/components/maps/AddressAutocomplete';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { Button } from '@/components/ui/button';
@@ -437,7 +438,15 @@ function CreateGigClient() {
               Permitir reserva instantánea (el comprador paga sin chatear primero)
             </label>
             {!isRemote && (
-              <Input value={gigLocation} onChange={(e) => { setGigLocation(e.target.value); setGigLatitude(null); setGigLongitude(null); }} placeholder="Ej: Calle 45 #23-12, Bucaramanga" />
+              <AddressAutocomplete
+                value={gigLocation}
+                onChange={(address, lat, lng) => {
+                  setGigLocation(address);
+                  setGigLatitude(typeof lat === 'number' ? lat : null);
+                  setGigLongitude(typeof lng === 'number' ? lng : null);
+                }}
+                placeholder="Ej: Calle 45 #23-12, Bucaramanga"
+              />
             )}
           </CardContent>
         </Card>
