@@ -198,11 +198,17 @@ const loadMarketingHomeData = unstable_cache(
       },
     });
 
-    const mapped = recentReviews
+    type ReviewRow = {
+      rating: number;
+      comment: string | null;
+      reviewer: { name: string | null; city: string | null } | null;
+      seller: { businessName: string | null; name: string | null } | null;
+    };
+    const mapped = (recentReviews as ReviewRow[])
       .filter((r) => r.comment && r.comment.trim().length > 20)
       .slice(0, 4)
       .map((r) => ({
-        quote: r.comment!.trim(),
+        quote: (r.comment || '').trim(),
         name: r.reviewer?.name || 'Cliente',
         role: r.seller?.businessName || r.seller?.name || 'Profesional',
         city: r.reviewer?.city || undefined,
