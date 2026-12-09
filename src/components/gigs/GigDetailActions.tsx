@@ -8,7 +8,7 @@ import BuyGigConfirmDialog from '@/components/gigs/BuyGigConfirmDialog'
 import { useBuyGigConfirm } from '@/hooks/useBuyGigConfirm'
 import { isQuantityField } from '@/lib/order-price'
 import { parseJsonArrayField } from '@/lib/utils'
-import { Input } from '@/components/ui/input'
+import AddressAutocomplete from '@/components/maps/AddressAutocomplete'
 
 type Props = {
   gigId: string
@@ -111,11 +111,10 @@ export default function GigDetailActions({
           <p className="text-sm font-semibold text-emerald-800 mb-1">Reserva instantánea</p>
           <p className="text-xs text-emerald-700 mb-3">Paga ahora. No necesitas chatear primero.</p>
           {!isRemote && (
-            <Input
+            <AddressAutocomplete
               value={address}
-              onChange={(e) => setAddress(e.target.value)}
+              onChange={(next) => setAddress(next)}
               placeholder="Dirección del servicio"
-              className="mb-3"
             />
           )}
           <Button
