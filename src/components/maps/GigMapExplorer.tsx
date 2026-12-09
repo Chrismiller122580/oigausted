@@ -284,6 +284,9 @@ const GigMapExplorer = forwardRef<GigMapExplorerHandle, GigMapExplorerProps>(
               ))}
             </ul>
           ) : null}
+          <Link href={emptyHref} className="mt-2 rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700">
+            {emptyLabel}
+          </Link>
         </div>
       );
     }
