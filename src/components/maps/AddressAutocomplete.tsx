@@ -85,7 +85,7 @@ export default function AddressAutocomplete({
         includedRegionCodes: ['co'],
         language: 'es',
       });
-      const mapped: Suggestion[] = (results || [])
+      const mapped = (results || [])
         .map((item, index) => {
           const pred = item.placePrediction;
           if (!pred) return null;
