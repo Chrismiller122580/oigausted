@@ -85,26 +85,27 @@ export default function AddressAutocomplete({
         includedRegionCodes: ['co'],
         language: 'es',
       });
-      const mapped = (results || [])
-        .map((item, index) => {
-          const pred = item.placePrediction;
-          if (!pred) return null;
-          return {
-            id: pred.placeId || String(index),
-            text: pred.text?.text || pred.mainText?.text || input,
-            select: async () => {
-              const place = pred.toPlace();
-              await place.fetchFields({ fields: ['formattedAddress', 'location', 'displayName'] });
-              return {
-                address: place.formattedAddress || place.displayName || pred.text?.text || input,
-                lat: place.location?.lat?.(),
-                lng: place.location?.lng?.(),
-              };
-            },
-          };
-        })
-        .filter((item): item is Suggestion => !!item)
-        .slice(0, 6);
+      const mapped: Suggestion[] = [];
+      for (const [index, item] of (results || []).entries()) {
+        const pred = item.placePrediction;
+        if (!pred) continue;
+        mapped.push({
+          id: pred.placeId || String(index),
+          text: pred.text?.text || pred.mainText?.text || input,
+          select: async () => {
+            const place = pred.toPlace();
+            await place.fetchFields({ fields: ['formattedAddress', 'location', 'displayName'] });
+            const lat = place.location?.lat?.();
+            const lng = place.location?.lng?.();
+            return {
+              address: place.formattedAddress || place.displayName || pred.text?.text || input,
+              ...(typeof lat === 'number' ? { lat } : {}),
+              ...(typeof lng === 'number' ? { lng } : {}),
+            };
+          },
+        });
+        if (mapped.length >= 6) break;
+      }
       setSuggestions(mapped);
       setOpen(mapped.length > 0);
     } catch {
