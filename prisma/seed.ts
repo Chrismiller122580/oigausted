@@ -30,6 +30,21 @@ async function main() {
 
   console.log(`✅ Seeded ${gigCategories.length} categories.`);
 
+  // Move the clothing listing that was filed under beauty.
+  const clothingGigId = 'ac200e72-3a1d-4659-9277-f4fb0f741ecb';
+  const clothingFields = JSON.stringify([
+    { key: 'productType', type: 'select', label: 'Tipo de prenda', value: 'Camisetas' },
+    { key: 'gender', type: 'select', label: 'Para quién', value: 'Unisex' },
+    { key: 'size', type: 'text', label: 'Talla', value: 'Varias' },
+    { key: 'quantity', type: 'number', label: 'Cantidad de unidades', value: 1 },
+    { key: 'condition', type: 'select', label: 'Condición', value: 'Nuevo / sellado' },
+  ]);
+  await prisma.gig.updateMany({
+    where: { id: clothingGigId },
+    data: { category: 'Ropa y Vestuario', fields: clothingFields, isRemote: false },
+  });
+  console.log('✅ Clothing gig moved to Ropa y Vestuario.');
+
   // Ensure the PlatformConfig singleton exists. This guarantees that maintenanceMode,
   // wompiRealPaymentsEnabled, commissions, etc. can be reliably toggled and saved from
   // the first moment (prevents the old "update on missing row silently fails" bug).
