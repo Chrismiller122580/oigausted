@@ -463,6 +463,53 @@ export const gigCategories = [
       { key: "delivery", label: "Entrega a domicilio", type: "checkbox", extraPrice: 8000 },
       { key: "giftWrap", label: "Envoltura para regalo", type: "checkbox", extraPrice: 5000 }
     ]
+  },
+  {
+    name: "Ropa y Vestuario",
+    icon: "👕",
+    fields: [
+      {
+        key: "productType",
+        label: "Tipo de prenda",
+        type: "select",
+        options: [
+          { label: "Camisetas", extraPrice: 0 },
+          { label: "Hoodies / sudaderas", extraPrice: 0 },
+          { label: "Vestidos", extraPrice: 0 },
+          { label: "Pantalones", extraPrice: 0 },
+          { label: "Chaquetas", extraPrice: 0 },
+          { label: "Ropa infantil", extraPrice: 0 },
+          { label: "Accesorios", extraPrice: 0 },
+          { label: "Otro", extraPrice: 0 }
+        ]
+      },
+      {
+        key: "gender",
+        label: "Para quién",
+        type: "select",
+        options: [
+          { label: "Mujer", extraPrice: 0 },
+          { label: "Hombre", extraPrice: 0 },
+          { label: "Niño", extraPrice: 0 },
+          { label: "Niña", extraPrice: 0 },
+          { label: "Unisex", extraPrice: 0 }
+        ]
+      },
+      { key: "size", label: "Talla", type: "text" },
+      { key: "quantity", label: "Cantidad de unidades", type: "number" },
+      {
+        key: "condition",
+        label: "Condición",
+        type: "select",
+        options: [
+          { label: "Nuevo / sellado", extraPrice: 0 },
+          { label: "Como nuevo", extraPrice: 0 },
+          { label: "Usado en buen estado", extraPrice: 0 }
+        ]
+      },
+      { key: "delivery", label: "Entrega a domicilio", type: "checkbox", extraPrice: 8000 },
+      { key: "giftWrap", label: "Envoltura para regalo", type: "checkbox", extraPrice: 5000 }
+    ]
   }
 ];
 
