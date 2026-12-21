@@ -164,6 +164,9 @@ export default function GigDetailActions({
         </div>
       )}
 
+      <p className="text-sm text-emerald-700 dark:text-emerald-400 font-medium text-center">
+        COP 5.000 de descuento en tu primera compra desde COP 45.000
+      </p>
       <Button
         onClick={handleBuyNow}
         size="lg"
