@@ -64,7 +64,7 @@ export default async function GigsPage({
   const pick = (k: string) => pickParam(sp, k)
 
   const { gigs } = await listPublicGigs({
-    limit: 100,
+    limit: 300,
     q: pick('q'),
     category: pick('categoria'),
     city: pick('ciudad'),
