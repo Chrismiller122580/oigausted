@@ -25,7 +25,10 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const dryRun = new URL(req.url).searchParams.get('dryRun') === 'true'
+  const url = new URL(req.url)
+  const dryRun = url.searchParams.get('dryRun') === 'true'
+  const offset = Math.max(0, Number(url.searchParams.get('offset') || 0) || 0)
+  const limit = Math.min(80, Math.max(1, Number(url.searchParams.get('limit') || 40) || 40))
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://oigagig.com'
 
   try {
@@ -41,10 +44,13 @@ export async function POST(req: NextRequest) {
     const rate = config.referralCommissionRate ?? 0.05
     const ratePct = Math.round(rate * 100)
 
-    const users = await prisma.user.findMany({
+    const allUsers = await prisma.user.findMany({
       where: { email: { not: null }, isActive: true },
       select: { id: true, name: true, email: true, referralCode: true, role: true },
+      orderBy: { createdAt: 'asc' },
     })
+    const users = allUsers.slice(offset, offset + limit)
+    const nextOffset = offset + users.length < allUsers.length ? offset + users.length : null
 
     const results: Array<{
       userId: string
@@ -94,7 +100,17 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    return NextResponse.json({ ok: true, dryRun, ratePct, count: results.length, results })
+    return NextResponse.json({
+      ok: true,
+      dryRun,
+      ratePct,
+      total: allUsers.length,
+      offset,
+      limit,
+      nextOffset,
+      count: results.length,
+      results,
+    })
   } catch (error) {
     console.error('[referral-email]', error)
     return NextResponse.json({ error: 'Failed to send referral emails' }, { status: 500 })
