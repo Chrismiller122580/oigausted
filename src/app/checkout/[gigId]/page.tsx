@@ -916,6 +916,9 @@ export default function CheckoutPage() {
               )}
             </div>
 
+            <p className="mt-3 text-sm text-emerald-700 dark:text-emerald-400">
+              COP 5.000 de descuento en tu primera compra desde COP 45.000. Se aplica al crear el pedido.
+            </p>
             <div className="border-t mt-3 pt-3 flex justify-between font-semibold text-base">
               <span>Total a pagar</span>
               <span className="text-orange-600">${finalPrice.toLocaleString('es-CO')} COP</span>
