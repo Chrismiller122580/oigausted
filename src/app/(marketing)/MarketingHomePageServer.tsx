@@ -57,15 +57,17 @@ const loadMarketingHomeData = unstable_cache(
     console.error('Failed to load category pro counts:', e);
   }
 
-  const popularCategories = topCategoryNames.map((name) => {
-    const cat = allCategories.find((c) => c.name === name);
-    return {
-      name,
-      icon: getCategoryIcon(name),
-      description: (cat?.description as string | undefined) || 'Profesionales locales disponibles',
-      proCount: proCountMap[name] || 0,
-    };
-  });
+  const popularCategories = topCategoryNames
+    .map((name) => {
+      const cat = allCategories.find((c) => c.name === name);
+      return {
+        name,
+        icon: getCategoryIcon(name),
+        description: (cat?.description as string | undefined) || 'Profesionales locales disponibles',
+        proCount: proCountMap[name] || 0,
+      };
+    })
+    .filter((cat) => cat.proCount > 0);
 
   // Live stats (active gigs only)
   let stats = { gigs: 0, reviews: 0, cities: 0, sellers: 0 };
@@ -116,7 +118,7 @@ const loadMarketingHomeData = unstable_cache(
         AND: [{ imageUrl: { not: null } }, { imageUrl: { not: '' } }],
       },
       orderBy: { createdAt: 'desc' },
-      take: 12,
+      take: 24,
       select: {
         id: true,
         title: true,
@@ -136,6 +138,9 @@ const loadMarketingHomeData = unstable_cache(
         },
       },
     });
+    popularGigs = popularGigs
+      .filter((g) => (g.title || '').trim().length >= 10)
+      .slice(0, 12);
   } catch (e) {
     console.error('Failed to load popular gigs:', e);
   }
