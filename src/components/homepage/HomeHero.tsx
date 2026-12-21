@@ -79,6 +79,9 @@ export function HomeHero({ stats }: HomeHeroProps = {}) {
             Bucaramanga • Bogotá • Medellín • Cali • Toda Colombia • Pagos seguros con Wompi
           </p>
 
+          <p className="mt-4 inline-flex rounded-full bg-emerald-500/15 px-4 py-1.5 text-sm font-medium text-emerald-100 ring-1 ring-emerald-400/30">
+            COP 5.000 de descuento en tu primera compra desde COP 45.000
+          </p>
           {stats && (stats.gigs > 0 || stats.reviews > 0 || stats.cities > 0) && (
             <div className="mb-6 flex flex-wrap justify-center gap-3 sm:gap-5 text-sm">
               {stats.gigs > 0 && (
