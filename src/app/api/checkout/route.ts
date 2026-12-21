@@ -6,6 +6,8 @@ import { devLog } from '@/lib/utils';
 import { notifyAdminsNewOrder } from '@/lib/admin-notifications';
 import { createPendingOrder, ensureBuyerForOrder } from '@/lib/order-queries';
 import { computeOrderPrice } from '@/lib/order-price';
+import { getWelcomeBonus, WELCOME_BONUS_ACTION } from '@/lib/welcome-bonus';
+import { logAuditEvent } from '@/lib/audit';
 
 export async function POST(req: NextRequest) {
   try {
@@ -48,15 +50,33 @@ export async function POST(req: NextRequest) {
       customFields && typeof customFields === 'object' && !Array.isArray(customFields)
         ? customFields
         : {};
-    const price = computeOrderPrice(gig.price, gig.fields, selections);
+    const subtotal = computeOrderPrice(gig.price, gig.fields, selections);
+    const bonus = await getWelcomeBonus(userId, subtotal);
+    const price = Math.max(0, subtotal - bonus.amount);
+    const fieldsWithBonus = {
+      ...selections,
+      ...(bonus.amount > 0
+        ? { welcomeBonusCop: bonus.amount, welcomeBonusOriginalPrice: subtotal }
+        : {}),
+    };
 
     const order = await createPendingOrder({
       buyerId: userId,
       sellerId: gig.sellerId,
       gigId: gig.id,
       price,
-      customFields: Object.keys(selections).length ? selections : null,
+      customFields: Object.keys(fieldsWithBonus).length ? fieldsWithBonus : null,
     });
+
+    if (bonus.amount > 0) {
+      await logAuditEvent({
+        performedById: userId,
+        action: WELCOME_BONUS_ACTION,
+        targetType: 'Order',
+        targetId: order.id,
+        details: { amount: bonus.amount, originalPrice: subtotal, charged: price },
+      }).catch(() => {});
+    }
 
     devLog("✅ Order created:", order.id);
 
