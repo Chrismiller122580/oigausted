@@ -237,7 +237,7 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
   const categoryCarouselRef = useRef<HTMLDivElement>(null);
 
   const filteredGigs = useMemo(() => {
-    let result = [...gigsWithDistance];
+    let result = [...gigsWithDistance].filter((gig) => (gig.title || '').trim().length >= 10);
 
     if (searchTerm.trim()) {
       result = result.filter((gig) => gigMatchesSearch(gig, searchTerm));
@@ -589,7 +589,7 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
                   </div>
                 </button>
 
-                {(catLoading ? [] : categoryList).map((cat) => {
+                {(catLoading ? [] : categoryList).filter((cat) => (categoryCounts[cat] || 0) > 0).map((cat) => {
                   const count = categoryCounts[cat] || 0;
                   const isActive = selectedCategory === cat;
 
