@@ -118,7 +118,7 @@ export default function ReferralsPage() {
 
   const handleShareWhatsApp = () => {
     const text = encodeURIComponent(
-      `¡Únete a OigaGIG! Soy vendedor y te recomiendo la plataforma. Gana dinero con tus servicios:\n\n${referralLink}`
+      `Hola, te dejo mi perfil en OigaGIG. Si reservas tu primer servicio por aquí tienes COP 5.000 de descuento en pedidos desde COP 45.000.\n\n${referralLink}`
     );
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };
@@ -152,7 +152,7 @@ export default function ReferralsPage() {
       <div>
         <h1 className="text-3xl font-bold">Programa de Referidos</h1>
         <p className="text-muted-foreground mt-2">
-          Invita a otros vendedores y gana <strong>{((stats.referralRate ?? 0.05) * 100).toFixed(0)}%</strong> de comisión sobre todas sus ventas de por vida.
+          Invita clientes y gana COP 3.000 en crédito cuando completen un pedido. Si invitas vendedores, sigues ganando <strong>{((stats.referralRate ?? 0.05) * 100).toFixed(0)}%</strong> de por vida.
         </p>
       </div>
 
