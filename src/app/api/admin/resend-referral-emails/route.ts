@@ -58,10 +58,16 @@ export async function POST(req: NextRequest) {
       if (!user.email) continue
       const code = user.referralCode
       const link = code ? `${appUrl}/signup?ref=${code}` : `${appUrl}/referrals`
-      const title = 'Tu programa de referidos en OigaGIG'
+      const title = 'Nuevo: gana trayendo clientes a OigaGIG'
       const message = code
-        ? `Gana el ${ratePct}% de cada venta de por vida invitando vendedores. Tu enlace: ${link}`
-        : `Activa tu programa de referidos y gana el ${ratePct}% de cada venta de tus referidos, de por vida.`
+        ? `El programa de referidos ahora premia a los compradores.\n\n` +
+          `Comparte tu enlace. Tu cliente tiene COP 5.000 de descuento en su primera compra desde COP 45.000. ` +
+          `Cuando esa persona pague un pedido, tú recibes COP 3.000 en crédito.\n\n` +
+          `Si invitas vendedores, sigues ganando el ${ratePct}% de sus ventas de por vida.\n\n` +
+          `Tu enlace: ${link}`
+        : `El programa de referidos ahora premia a los compradores. ` +
+          `Tu cliente tiene COP 5.000 de descuento en su primera compra y tú ganas COP 3.000 en crédito cuando pague. ` +
+          `Entra a Referidos para activar tu enlace.`
 
       if (!dryRun) {
         try {
