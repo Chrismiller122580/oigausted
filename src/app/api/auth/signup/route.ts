@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs'
 import { notifications } from '@/lib/notifications'
 import { logAuditEvent } from '@/lib/audit'
 import { notifyAdminsNewSignup } from '@/lib/admin-notifications'
+import { recordConversion } from '@/lib/server/meta-conversions'
 import { checkRateLimit, getRequestIp, RATE_LIMITS } from '@/lib/rate-limit'
 import { verifyTurnstileToken } from '@/lib/turnstile'
 import { getCountry, normalizeCountryCode, isComingSoonCountry } from '@/lib/countries'
@@ -218,6 +219,13 @@ export async function POST(request: NextRequest) {
       role: newUser.role,
       countryName: country.name,
       pioneerNumber,
+    }).catch(() => {})
+
+    await recordConversion({
+      eventName: 'CompleteRegistration',
+      eventId: newUser.id,
+      email: newUser.email,
+      userId: newUser.id,
     }).catch(() => {})
 
     return NextResponse.json({
