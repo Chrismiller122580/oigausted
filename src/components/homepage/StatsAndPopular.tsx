@@ -39,15 +39,32 @@ interface StatsAndPopularProps {
   popularGigs: PopularGig[];
 }
 
-const statConfig = [
-  { key: 'gigs' as const, label: 'Gigs activos', icon: TrendingUp, color: 'text-[#10B981]' },
-  { key: 'reviews' as const, label: 'Reseñas reales', icon: Star, color: 'text-[#EAB308]' },
-  { key: 'cities' as const, label: 'Ciudades', icon: MapPin, color: 'text-sky-500', href: '/mapa' },
-  { key: 'sellers' as const, label: 'Profesionales', icon: Users, color: 'text-orange-700' },
+type StatItem = {
+  key: 'gigs' | 'reviews' | 'cities' | 'sellers';
+  label: string;
+  icon: typeof TrendingUp;
+  color: string;
+  href?: string;
+  valueOverride?: string;
+};
+
+const baseStatConfig: StatItem[] = [
+  { key: 'gigs', label: 'Gigs activos', icon: TrendingUp, color: 'text-[#10B981]' },
+  { key: 'reviews', label: 'Reseñas reales', icon: Star, color: 'text-[#EAB308]' },
+  { key: 'cities', label: 'Ciudades', icon: MapPin, color: 'text-sky-500', href: '/mapa' },
+  { key: 'sellers', label: 'Profesionales', icon: Users, color: 'text-orange-700' },
 ];
 
 export function StatsAndPopular({ stats, popularGigs }: StatsAndPopularProps) {
   const scrollRef = useRef<HTMLUListElement>(null);
+
+  const statConfig = stats.reviews > 0
+    ? baseStatConfig
+    : baseStatConfig.map((s) =>
+        s.key === 'reviews'
+          ? { ...s, label: 'Pago protegido', valueOverride: 'Wompi' }
+          : s,
+      );
 
   const scroll = (dir: 'left' | 'right') => {
     const el = scrollRef.current;
@@ -72,7 +89,9 @@ export function StatsAndPopular({ stats, popularGigs }: StatsAndPopularProps) {
               <>
                 <Icon className={cn('h-7 w-7 shrink-0 mb-2', stat.color)} aria-hidden />
                 <div className="text-2xl sm:text-3xl font-bold tabular-nums text-foreground leading-none">
-                  {stats[stat.key].toLocaleString('es-CO')}
+                  {'valueOverride' in stat && stat.valueOverride
+                    ? stat.valueOverride
+                    : stats[stat.key].toLocaleString('es-CO')}
                 </div>
                 <div className="text-xs sm:text-sm text-muted-foreground mt-1.5 font-medium leading-snug">
                   {stat.label}
