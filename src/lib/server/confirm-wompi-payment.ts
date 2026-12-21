@@ -4,6 +4,7 @@ import { logAuditEvent } from '@/lib/audit';
 import { devLog } from '@/lib/utils';
 import { getEffectiveReferralRate } from '@/lib/payout';
 import { createReferralEarningIfApplicable } from '@/lib/server/referral-earnings';
+import { recordConversion } from '@/lib/server/meta-conversions';
 import { notifyAdminsPaymentReceived } from '@/lib/admin-notifications';
 import { OrderStatusLabel, labelToPrismaStatus, prismaStatusToLabel } from '@/lib/order-status';
 import { Prisma } from '@prisma/client';
@@ -40,7 +41,7 @@ export async function confirmWompiPayment(
         sellerId: true,
         gigId: true,
         customFields: true,
-        buyer: { select: { id: true, name: true } },
+        buyer: { select: { id: true, name: true, email: true, referredById: true } },
         gig: { select: { title: true } },
         seller: { select: { id: true, referredById: true } },
       },
@@ -115,7 +116,7 @@ export async function confirmWompiPayment(
           buyerId: true,
           sellerId: true,
           gigId: true,
-          buyer: { select: { id: true, name: true } },
+          buyer: { select: { id: true, name: true, email: true, referredById: true } },
           gig: { select: { title: true } },
           seller: { select: { id: true, referredById: true } },
         },
@@ -124,26 +125,35 @@ export async function confirmWompiPayment(
       if (!u) throw new Error('Order not found after payment confirmation');
 
       // Referral earning inside the tx for atomicity (same pattern as before)
+      const createEarning = async (referrerId: string, amount: number, rateUsed: number) => {
+        if (!referrerId || amount <= 0) return;
+        try {
+          await tx.referralEarning.create({
+            data: {
+              amount,
+              rateUsed,
+              referrerId,
+              orderId: u.id,
+              status: 'Pending',
+            },
+          });
+        } catch (e: unknown) {
+          if (!(e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002')) {
+            devLog('[Wompi confirm tx] referral create err (non-dup):', e);
+          }
+        }
+      };
+
       if (u.seller?.referredById) {
         const rate = await getEffectiveReferralRate(u.seller.referredById);
         const amount = Math.round((u.price || 0) * rate);
-        if (amount > 0) {
-          try {
-            await tx.referralEarning.create({
-              data: {
-                amount,
-                rateUsed: rate,
-                referrerId: u.seller.referredById,
-                orderId: u.id,
-                status: 'Pending',
-              },
-            });
-          } catch (e: unknown) {
-            if (!(e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002')) {
-              devLog('[Wompi confirm tx] referral create err (non-dup):', e);
-            }
-          }
-        }
+        await createEarning(u.seller.referredById, amount, rate);
+      }
+
+      // Bring-your-clients: flat credit when a referred buyer pays.
+      const buyerReferrer = u.buyer?.referredById;
+      if (buyerReferrer && buyerReferrer !== u.seller?.referredById) {
+        await createEarning(buyerReferrer, 3000, 0);
       }
 
       return u;
@@ -159,6 +169,14 @@ export async function confirmWompiPayment(
     }
 
     // Audit (best effort, after commit)
+    await recordConversion({
+      eventName: 'Purchase',
+      eventId: orderId,
+      email: updated.buyer?.email,
+      value: updated.price,
+      userId: updated.buyerId,
+    }).catch(() => {});
+
     await logAuditEvent({
       performedById: null, // system / payment confirmation
       action: 'PAYMENT_APPROVED',
