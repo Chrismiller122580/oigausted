@@ -100,9 +100,11 @@ export function CategoriesSection({ categories }: CategoriesSectionProps) {
                     <div className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#10B981]">
                       <Users className="h-3.5 w-3.5" aria-hidden />
                       <span>
-                        {cat.proCount > 0
-                          ? `${cat.proCount.toLocaleString('es-CO')} pros`
-                          : 'Disponible ahora'}
+                        {cat.proCount === 1
+                          ? '1 profesional'
+                          : cat.proCount > 1
+                            ? `${cat.proCount.toLocaleString('es-CO')} profesionales`
+                            : 'Disponible ahora'}
                       </span>
                     </div>
                   </div>
