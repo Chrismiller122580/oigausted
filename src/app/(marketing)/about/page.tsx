@@ -112,7 +112,7 @@ export default async function AboutPage() {
         <section className="mb-10 space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
           <h2 className="text-2xl font-semibold text-foreground mb-3">Para qué existe</h2>
           <p>
-            La meta nunca fue un marketplace ordenado. Era esto. Que cualquiera pueda armar su propio
+            La meta nunca fue un mercado ordenado. Era esto. Que cualquiera pueda armar su propio
             negocio, un segundo ingreso, o el ingreso que se multiplica. Una tejedora de un pueblo de
             montaña vendiendo en Bogotá. Un técnico en Bucaramanga reservado por alguien que nunca habría
             sabido su nombre. Un local que cualquier colombiano puede abrir sin salir de su casa.
