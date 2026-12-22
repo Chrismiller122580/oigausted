@@ -195,7 +195,7 @@ export default async function RootLayout({
   `;
 
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" translate="no" className="notranslate" suppressHydrationWarning>
       <body className={inter.className}>
         <Script id="dom-reconcile-guard" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: domGuardScript }} />
         <Script id="maps-guard" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: mapsGuardScript }} />
