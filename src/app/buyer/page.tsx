@@ -1,36 +1,91 @@
 "use client"
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { ShoppingBag, Package, MessageCircle, Star, Clock, RefreshCw, CheckCircle } from "lucide-react"
+import { Package, MessageCircle, Star, Clock, RefreshCw, CheckCircle } from "lucide-react"
 import { StatCard } from "@/components/ui/stat-card"
 import { useSession } from "next-auth/react"
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import OnboardingTutorial from "@/components/common/OnboardingTutorial"
 import { usePlatformConfig } from "@/components/providers/PlatformConfigProvider"
 import { markTutorialDismissed, shouldAutoShowTutorial } from "@/lib/tutorial"
 import { MegaSearchBar } from "@/components/homepage/MegaSearchBar"
 import { getOrderStatusDisplayEs } from "@/lib/order-status"
+import { CategoryIcon } from "@/lib/icon-registry"
+import { PREFERRED_BUYER_CATEGORIES, compareBuyerListing, isEnglishTitle } from "@/lib/buyer-ranking"
+
+type ReadyGig = {
+  id: string
+  title: string
+  price: number
+  category: string | null
+  city: string | null
+  imageUrl: string | null
+  sellerName: string | null
+  createdAt?: string | null
+}
+
+const FEATURED = [
+  "Limpieza de Hogar y Oficinas",
+  "Plomería y Fontanería",
+  "Belleza y Maquillaje a Domicilio",
+  "Diseño Gráfico y Logos",
+  "Fotografía y Video",
+  "Reparaciones y Mantenimiento del Hogar",
+  "Cocina Casera y Catering",
+  "Transporte y Mudanzas",
+]
+
+function GigTile({ gig }: { gig: ReadyGig }) {
+  return (
+    <Link
+      href={`/gigs/${gig.id}`}
+      className="group block overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+    >
+      <div className="relative h-32 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-950/40 dark:to-slate-900">
+        {gig.imageUrl ? (
+          <Image src={gig.imageUrl} alt="" fill className="object-cover" sizes="280px" />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <CategoryIcon name={gig.category || "Servicios"} variant="tile" />
+          </div>
+        )}
+      </div>
+      <div className="p-3">
+        <p className="line-clamp-2 text-sm font-medium">{gig.title}</p>
+        <p className="mt-1 truncate text-xs text-muted-foreground">
+          {[gig.sellerName, gig.city].filter(Boolean).join(" · ") || "Profesional local"}
+        </p>
+        <p className="mt-2 font-semibold tabular-nums text-orange-700 dark:text-orange-400">
+          ${gig.price.toLocaleString("es-CO")}
+        </p>
+      </div>
+    </Link>
+  )
+}
 
 export default function BuyerDashboard() {
   const { data: session } = useSession()
   const { config: platformConfig } = usePlatformConfig()
-  const [stats, setStats] = useState({ 
-    orders: 0, 
-    inProgress: 0, 
+  const [stats, setStats] = useState({
+    orders: 0,
+    inProgress: 0,
     completed: 0,
-    pendingReviews: 0 
+    pendingReviews: 0,
   })
-  const [pendingReviewOrders, setPendingReviewOrders] = useState<import('@/types/order').OrderDetail[]>([])
-  const [recentOrders, setRecentOrders] = useState<import('@/types/order').OrderDetail[]>([])
+  const [pendingReviewOrders, setPendingReviewOrders] = useState<import("@/types/order").OrderDetail[]>([])
+  const [recentOrders, setRecentOrders] = useState<import("@/types/order").OrderDetail[]>([])
   const [loading, setLoading] = useState(true)
-
   const [showTutorial, setShowTutorial] = useState(false)
   const [prefsDone, setPrefsDone] = useState(true)
-  const [suggestions, setSuggestions] = useState<{ id: string; title: string; price: number; category: string | null; city: string | null }[]>([])
-  const [saved, setSaved] = useState<{ id: string; title: string; price: number }[]>([])
+  const [suggestions, setSuggestions] = useState<ReadyGig[]>([])
+  const [saved, setSaved] = useState<ReadyGig[]>([])
+  const [ready, setReady] = useState<ReadyGig[]>([])
+  const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({})
+  const [buyerCity, setBuyerCity] = useState("")
 
-  const userName = session?.user?.name?.split(' ')[0] || 'Comprador'
+  const userName = session?.user?.name?.split(" ")[0] || "Comprador"
 
   useEffect(() => {
     const uid = session?.user?.id
@@ -39,37 +94,57 @@ export default function BuyerDashboard() {
       return
     }
 
-    const userId = uid
+    Promise.all([
+      fetch("/api/orders?role=buyer").then((res) => res.json()),
+      fetch(`/api/reviews?reviewerId=${uid}&limit=100`).then((res) => res.json()).catch(() => ({ reviews: [] })),
+    ])
+      .then(([ordersData, reviewsData]) => {
+        const orders = Array.isArray(ordersData) ? ordersData : []
+        const userReviews = reviewsData.reviews || []
+        const completedOrders = orders.filter((o: { status: string }) => o.status === "Completed")
+        const reviewedOrderIds = new Set(userReviews.map((r: { orderId?: string }) => r.orderId))
+        const pending = completedOrders.filter((o: { id: string }) => !reviewedOrderIds.has(o.id))
+        setStats({
+          orders: orders.length,
+          inProgress: orders.filter((o: { status: string }) => ["Pending", "Paid", "In Progress"].includes(o.status)).length,
+          completed: completedOrders.length,
+          pendingReviews: pending.length,
+        })
+        setPendingReviewOrders(pending.slice(0, 3))
+        setRecentOrders(orders.slice(0, 4))
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false))
+
+    fetch("/api/buyer/preferences").then((r) => r.json()).then((d) => setPrefsDone(Boolean(d.completed))).catch(() => {})
+    fetch("/api/buyer/suggestions")
+      .then((r) => r.json())
+      .then((d) => {
+        setSuggestions(d.gigs || [])
+        if (d.city) setBuyerCity(d.city)
+      })
+      .catch(() => {})
+    fetch("/api/buyer/saved").then((r) => r.json()).then((d) => setSaved(d.gigs || [])).catch(() => {})
 
     Promise.all([
-      fetch('/api/orders?role=buyer').then(res => res.json()),
-      fetch(`/api/reviews?reviewerId=${userId}&limit=100`).then(res => res.json()).catch(() => ({ reviews: [] }))
-    ])
-    .then(([ordersData, reviewsData]) => {
-      const orders = Array.isArray(ordersData) ? ordersData : []
-      const userReviews = reviewsData.reviews || []
-
-      const completedOrders = orders.filter(o => o.status === 'Completed')
-      const reviewedOrderIds = new Set(userReviews.map((r: { orderId?: string }) => r.orderId))
-
-      const pending = completedOrders.filter(o => !reviewedOrderIds.has(o.id))
-
-      setStats({
-        orders: orders.length,
-        inProgress: orders.filter(o => ['Pending', 'Paid', 'In Progress'].includes(o.status)).length,
-        completed: completedOrders.length,
-        pendingReviews: pending.length
-      })
-
-      setPendingReviewOrders(pending.slice(0, 3))
-      setRecentOrders(orders.slice(0, 4))
-    })
-    .catch(console.error)
-    .finally(() => setLoading(false))
-
-    fetch('/api/buyer/preferences').then(r => r.json()).then(d => setPrefsDone(Boolean(d.completed))).catch(() => {})
-    fetch('/api/buyer/suggestions').then(r => r.json()).then(d => setSuggestions(d.gigs || [])).catch(() => {})
-    fetch('/api/buyer/saved').then(r => r.json()).then(d => setSaved(d.gigs || [])).catch(() => {})
+      fetch("/api/gigs?limit=100&page=1").then((r) => r.json()).catch(() => ({ gigs: [] })),
+      fetch("/api/gigs?limit=100&page=2").then((r) => r.json()).catch(() => ({ gigs: [] })),
+    ]).then(([a, b]) => {
+      const all = [...(a.gigs || []), ...(b.gigs || [])] as ReadyGig[]
+      const listed = all.filter((g) => (g.title || "").trim().length >= 10 && !isEnglishTitle(g.title))
+      const counts: Record<string, number> = {}
+      for (const g of listed) {
+        if (!g.category) continue
+        counts[g.category] = (counts[g.category] || 0) + 1
+      }
+      setCategoryCounts(counts)
+      setReady(
+        listed
+          .filter((g) => g.category && PREFERRED_BUYER_CATEGORIES.has(g.category))
+          .sort(compareBuyerListing)
+          .slice(0, 8),
+      )
+    }).catch(() => {})
   }, [session])
 
   useEffect(() => {
@@ -82,6 +157,9 @@ export default function BuyerDashboard() {
       }
     }
   }, [session, loading, platformConfig?.tutorialsEnabled])
+
+  const suggestionIds = useMemo(() => new Set(suggestions.map((g) => g.id)), [suggestions])
+  const readyToShow = ready.filter((g) => !suggestionIds.has(g.id)).slice(0, 4)
 
   if (loading) {
     return (
@@ -101,42 +179,57 @@ export default function BuyerDashboard() {
         className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-orange-50/80 via-background to-slate-50 dark:from-orange-950/25 dark:via-background dark:to-slate-950"
       />
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex justify-between items-center mb-12">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">Hola, {userName}</h1>
-            <p className="text-muted-foreground mt-2">¿Qué servicio necesitas hoy en Colombia?</p>
+        <div className="mb-6">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">Hola, {userName}</h1>
+          <p className="text-muted-foreground mt-2">
+            {buyerCity
+              ? `Servicios cerca de ti en ${buyerCity}.`
+              : "¿Qué servicio necesitas hoy?"}
+          </p>
+        </div>
+
+        {stats.orders === 0 && (
+          <div className="mb-6 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-950 dark:border-orange-900 dark:bg-orange-950/40 dark:text-orange-100">
+            COP 5.000 de descuento en tu primera compra desde COP 45.000.
+          </div>
+        )}
+
+        {stats.orders > 0 && (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <StatCard icon={Package} iconColor="text-orange-400" label="Pedidos realizados" value={stats.orders} />
+            <StatCard icon={RefreshCw} iconColor="text-blue-400" label="En progreso" value={stats.inProgress} />
+            <StatCard icon={CheckCircle} iconColor="text-emerald-400" label="Completados" value={stats.completed} />
+            <StatCard icon={Star} iconColor="text-amber-400" label="Reseñas pendientes" value={stats.pendingReviews} highlight={stats.pendingReviews > 0} />
+          </div>
+        )}
+
+        <div className="mb-8 rounded-2xl border bg-card p-4 shadow-sm">
+          <MegaSearchBar variant="compact" defaultCity={buyerCity} />
+        </div>
+
+        <div className="mb-10">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-semibold">Empieza por una categoría</h2>
+            <Link href="/gigs" className="text-sm text-orange-600 hover:underline">Ver todos</Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {FEATURED.map((name) => (
+              <Link
+                key={name}
+                href={`/gigs?categoria=${encodeURIComponent(name)}`}
+                className="flex items-center gap-3 rounded-2xl border bg-card p-3 transition hover:border-orange-200 hover:shadow-sm"
+              >
+                <CategoryIcon name={name} variant="tile" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium leading-tight line-clamp-2">{name}</span>
+                  {categoryCounts[name] ? (
+                    <span className="text-xs text-muted-foreground">{categoryCounts[name]} profesionales</span>
+                  ) : null}
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-          <StatCard icon={Package} iconColor="text-orange-400" label="Pedidos realizados" value={stats.orders} />
-          <StatCard icon={RefreshCw} iconColor="text-blue-400" label="En progreso" value={stats.inProgress} />
-          <StatCard icon={CheckCircle} iconColor="text-emerald-400" label="Completados" value={stats.completed} />
-          <StatCard icon={Star} iconColor="text-amber-400" label="Reseñas pendientes" value={stats.pendingReviews} highlight={stats.pendingReviews > 0} />
-        </div>
-
-        <Card className="mb-10 bg-gradient-to-br from-orange-600 to-orange-700 text-white overflow-hidden">
-          <CardContent className="p-8 sm:p-12 text-center">
-            <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-white/15">
-              <ShoppingBag className="h-8 w-8" />
-            </div>
-            <h2 className="text-2xl font-bold mb-3">Encuentra el servicio perfecto</h2>
-            <p className="text-base mb-6 max-w-2xl mx-auto text-white/90">
-              Miles de servicios locales en Colombia. Busca por servicio o ciudad y encuentra freelancers confiables.
-            </p>
-            <div className="max-w-2xl mx-auto mb-6 text-left">
-              <MegaSearchBar variant="hero" defaultCity="" className="[&_input]:border-white/20" />
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button asChild size="lg" id="tutorial-browse-all-gigs" className="bg-card text-brand hover:bg-muted text-base px-8 py-3 rounded-xl font-semibold shadow-lg">
-                <Link href="/gigs">Ver todos los servicios</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white text-base px-8 py-3 rounded-xl font-semibold">
-                <Link href="/messages">Mis Mensajes</Link>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
 
         {!prefsDone && (
           <Card className="mb-8 border-orange-300 bg-orange-50 dark:bg-orange-950/30">
@@ -158,13 +251,23 @@ export default function BuyerDashboard() {
               <h3 className="text-2xl font-semibold">Para ti</h3>
               <Link href="/buyer/intereses" className="text-sm text-orange-600 hover:underline">Cambiar intereses</Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {suggestions.map(g => (
-                <Link key={g.id} href={`/gigs/${g.id}`} className="block rounded-2xl border bg-card p-4 hover:shadow-md transition">
-                  <p className="font-medium line-clamp-2">{g.title}</p>
-                  <p className="text-sm text-muted-foreground mt-1">{g.category}{g.city ? ` · ${g.city}` : ''}</p>
-                  <p className="text-emerald-600 font-semibold mt-2">${g.price.toLocaleString('es-CO')}</p>
-                </Link>
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {suggestions.slice(0, 4).map((g) => (
+                <GigTile key={g.id} gig={g} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {readyToShow.length > 0 && (
+          <div className="mb-10">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-2xl font-semibold">Listos para contratar</h3>
+              <Link href="/gigs" className="text-sm text-orange-600 hover:underline">Ver todos</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {readyToShow.map((g) => (
+                <GigTile key={g.id} gig={g} />
               ))}
             </div>
           </div>
@@ -173,12 +276,9 @@ export default function BuyerDashboard() {
         {saved.length > 0 && (
           <div className="mb-10">
             <h3 className="text-2xl font-semibold mb-4">Guardados</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {saved.map(g => (
-                <Link key={g.id} href={`/gigs/${g.id}`} className="block rounded-2xl border bg-card p-4 hover:shadow-md">
-                  <p className="font-medium line-clamp-2">{g.title}</p>
-                  <p className="text-emerald-600 font-semibold mt-2">${g.price.toLocaleString('es-CO')}</p>
-                </Link>
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {saved.slice(0, 4).map((g) => (
+                <GigTile key={g.id} gig={g} />
               ))}
             </div>
           </div>
@@ -186,30 +286,23 @@ export default function BuyerDashboard() {
 
         {pendingReviewOrders.length > 0 && (
           <Card className="mb-12 border-orange-300 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/40">
-            <CardContent className="p-10">
-              <div className="flex items-center gap-3 mb-6">
-                <Star className="h-8 w-8 text-orange-600" />
-                <h3 className="text-2xl font-semibold text-foreground">Reseñas pendientes</h3>
-                <span className="bg-orange-600 text-white text-sm px-3 py-0.5 rounded-full">
-                  {stats.pendingReviews}
-                </span>
+            <CardContent className="p-6 sm:p-8">
+              <div className="flex items-center gap-3 mb-4">
+                <Star className="h-6 w-6 text-orange-600" />
+                <h3 className="text-xl font-semibold text-foreground">Reseñas pendientes</h3>
+                <span className="bg-orange-600 text-white text-sm px-3 py-0.5 rounded-full">{stats.pendingReviews}</span>
               </div>
-              <p className="text-muted-foreground mb-6">Tus opiniones ayudan a otros compradores. ¡Toma un minuto para calificar!</p>
-              
               <div className="space-y-3">
-                {pendingReviewOrders.map(order => (
+                {pendingReviewOrders.map((order) => (
                   <div key={order.id} className="flex flex-col md:flex-row md:justify-between md:items-center gap-3 bg-background p-4 rounded-2xl border">
                     <div>
-                      <p className="font-medium text-lg text-foreground">{order.gig?.title || "Servicio"}</p>
+                      <p className="font-medium text-foreground">{order.gig?.title || "Servicio"}</p>
                       <p className="text-sm text-muted-foreground">
-                        {order.seller?.businessName || order.seller?.name || "Vendedor"} • ${(order.price || 0).toLocaleString('es-CO')}
-                        {order.createdAt && ` • ${new Date(order.createdAt).toLocaleDateString('es-CO', { month: 'short', day: 'numeric' })}`}
+                        {order.seller?.businessName || order.seller?.name || "Vendedor"} • ${(order.price || 0).toLocaleString("es-CO")}
                       </p>
                     </div>
                     <Button asChild size="sm" className="w-full md:w-auto">
-                      <Link href={`/orders/${order.id}?tab=review`}>
-                        Dejar reseña
-                      </Link>
+                      <Link href={`/orders/${order.id}?tab=review`}>Dejar reseña</Link>
                     </Button>
                   </div>
                 ))}
@@ -227,22 +320,22 @@ export default function BuyerDashboard() {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {recentOrders.map(order => {
-                const statusColor = 
-                  order.status === 'Completed' ? 'text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30' :
-                  order.status === 'In Progress' ? 'text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-900/30' :
-                  order.status === 'Cancelled' ? 'text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900/30' :
-                  'text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30';
+              {recentOrders.map((order) => {
+                const statusColor =
+                  order.status === "Completed" ? "text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30" :
+                  order.status === "In Progress" ? "text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-900/30" :
+                  order.status === "Cancelled" ? "text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900/30" :
+                  "text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30"
                 return (
                   <Link key={order.id} href={`/orders/${order.id}`} className="block">
                     <Card className="hover:shadow-md transition h-full">
                       <CardContent className="p-5 flex justify-between items-start">
                         <div className="min-w-0">
-                          <p className="font-medium text-lg truncate text-foreground">{order.gig?.title || 'Servicio'}</p>
+                          <p className="font-medium truncate text-foreground">{order.gig?.title || "Servicio"}</p>
                           <p className="text-sm text-muted-foreground truncate">
-                            {order.seller?.businessName || order.seller?.name || 'Vendedor'}
+                            {order.seller?.businessName || order.seller?.name || "Vendedor"}
                           </p>
-                          <p className="text-sm mt-1 font-semibold text-foreground">${(order.price || 0).toLocaleString('es-CO')}</p>
+                          <p className="text-sm mt-1 font-semibold text-foreground">${(order.price || 0).toLocaleString("es-CO")}</p>
                         </div>
                         <span className={`text-xs px-3 py-1 rounded-full font-medium whitespace-nowrap ${statusColor}`}>
                           {getOrderStatusDisplayEs(order.status)}
@@ -250,40 +343,41 @@ export default function BuyerDashboard() {
                       </CardContent>
                     </Card>
                   </Link>
-                );
+                )
               })}
             </div>
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="hover:shadow-md transition">
-            <CardContent className="p-6 sm:p-8">
-              <MessageCircle className="h-8 w-8 text-emerald-400 mb-4" />
-              <h3 className="text-xl font-semibold mb-2 text-foreground">Chats Activos</h3>
-              <p className="text-muted-foreground mb-6 text-sm">Habla directamente con los vendedores</p>
-              <Button asChild variant="outline" className="w-full">
-                <Link href="/messages">Ir a Mis Chats</Link>
+            <CardContent className="p-5 flex items-center justify-between gap-4">
+              <div>
+                <h3 className="font-semibold">Mensajes</h3>
+                <p className="text-sm text-muted-foreground">Habla con el profesional</p>
+              </div>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/messages">Abrir</Link>
               </Button>
             </CardContent>
           </Card>
-
           <Card className="hover:shadow-md transition">
-            <CardContent className="p-6 sm:p-8">
-              <Package className="h-8 w-8 text-blue-400 mb-4" />
-              <h3 className="text-xl font-semibold mb-2 text-foreground">Todos tus pedidos</h3>
-              <p className="text-muted-foreground mb-6 text-sm">Historial completo y seguimiento</p>
-              <Button asChild variant="outline" className="w-full">
-                <Link href="/orders">Ver Mis Pedidos</Link>
+            <CardContent className="p-5 flex items-center justify-between gap-4">
+              <div>
+                <h3 className="font-semibold">Pedidos</h3>
+                <p className="text-sm text-muted-foreground">Historial y seguimiento</p>
+              </div>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/orders">Ver</Link>
               </Button>
             </CardContent>
           </Card>
         </div>
 
-        {session?.user?.role === 'buyer' && (
-          <div className="mt-10 text-center">
-            <p className="text-muted-foreground">
-              ¿Tienes habilidades para ofrecer?{' '}
+        {session?.user?.role === "buyer" && (
+          <div className="mt-8 text-center">
+            <p className="text-sm text-muted-foreground">
+              ¿Tienes habilidades para ofrecer?{" "}
               <Link href="/profile" className="text-orange-600 font-medium hover:underline">
                 Conviértete en vendedor en tu perfil
               </Link>
@@ -297,12 +391,12 @@ export default function BuyerDashboard() {
           mode="buyer"
           onComplete={() => {
             const uid = session?.user?.id
-            if (uid) markTutorialDismissed('buyer', uid)
+            if (uid) markTutorialDismissed("buyer", uid)
             setShowTutorial(false)
           }}
           onClose={() => {
             const uid = session?.user?.id
-            if (uid) markTutorialDismissed('buyer', uid)
+            if (uid) markTutorialDismissed("buyer", uid)
             setShowTutorial(false)
           }}
         />
