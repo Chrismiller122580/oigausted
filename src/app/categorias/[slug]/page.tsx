@@ -39,7 +39,7 @@ export async function generateMetadata({
     return { title: 'Categoría no encontrada | OigaGIG', robots: { index: false } }
   }
 
-  const title = `${category} en Colombia | OigaGIG`
+  const title = `${category} en Colombia`
   const description = `Encuentra ${category.toLowerCase()} con profesionales locales en Colombia. Chatea en la app, compara precios y paga seguro con Wompi. Publica o contrata en minutos.`
 
   return buildLocalServiceMetadata({

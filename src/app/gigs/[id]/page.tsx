@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const category = gig.category?.trim()
   const title = category
     ? `${gig.title} en ${place} | ${category}`
-    : `${gig.title} en ${place} | OigaGIG`
+    : `${gig.title} en ${place}`
   const description =
     gig.description?.replace(/\s+/g, ' ').trim() ||
     `${gig.title}${category ? ` — ${category}` : ''} en ${place}. Profesionales locales en OigaGIG, pago seguro con Wompi.`

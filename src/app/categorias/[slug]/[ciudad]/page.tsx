@@ -49,7 +49,7 @@ export async function generateMetadata({
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ')
 
-  const title = `${category} en ${cityLabel} | OigaGIG`
+  const title = `${category} en ${cityLabel}`
   const description = `Encuentra ${category.toLowerCase()} en ${cityLabel} con profesionales locales. Chatea en la app y paga seguro con Wompi.`
 
   return buildLocalServiceMetadata({

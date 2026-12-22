@@ -52,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: siteTagline,
     applicationName: siteName,
     authors: [{ name: siteName }],
-    keywords: ['servicios locales', 'gigs Colombia', 'freelancers', 'profesionales Colombia', 'Bucaramanga', 'Bogotá', 'Medellín', 'marketplace servicios'],
+    keywords: ['servicios locales', 'gigs Colombia', 'profesionales locales', 'profesionales Colombia', 'Bucaramanga', 'Bogotá', 'Medellín', 'marketplace servicios'],
     icons: {
       icon: [
         { url: "/icon.png", sizes: "512x512", type: "image/png" },
