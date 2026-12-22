@@ -23,6 +23,7 @@ import {
   BuyerLandingCTA,
   type BuyerLandingUserState,
 } from '@/components/marketing/BuyerLandingCTA';
+import { BuyerCaptureForm } from '@/components/marketing/BuyerCaptureForm';
 import {
   buildPublicPageMetadata,
   getPublicSiteInfo,
@@ -151,13 +152,17 @@ export default async function ParaCompradoresPage() {
       subtitle="Plomeros, limpieza, belleza y más cerca de ti. Registro gratis. Pago seguro con Nequi, PSE o tarjeta."
     >
       <div className="space-y-12">
-        <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-medium text-orange-600">COP 5.000 de descuento en tu primera compra desde COP 45.000</p>
-            <p className="mt-1 text-zinc-600">Compara precios, reserva en minutos y paga protegido.</p>
-          </div>
-          <BuyerLandingCTA userState={userState} />
-        </section>
+        {userState === 'guest' ? (
+          <BuyerCaptureForm />
+        ) : (
+          <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-medium text-orange-600">COP 5.000 de descuento en tu primera compra desde COP 45.000</p>
+              <p className="mt-1 text-zinc-600">Compara precios, reserva en minutos y paga protegido.</p>
+            </div>
+            <BuyerLandingCTA userState={userState} />
+          </section>
+        )}
 
         {/* Popular categories */}
         <section>

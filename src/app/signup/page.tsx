@@ -47,9 +47,16 @@ function SignUpClient() {
 
   useEffect(() => {
     const roleParam = searchParams.get('role');
-    if (roleParam === 'seller' || roleParam === 'buyer') {
-      setFormData((prev) => ({ ...prev, role: roleParam }));
-    }
+    const interest = searchParams.get('interest') || '';
+    const city = searchParams.get('city') || '';
+    setFormData((prev) => ({
+      ...prev,
+      role: roleParam === 'seller' || roleParam === 'buyer' ? roleParam : prev.role,
+      buyerCity: city || prev.buyerCity,
+      buyerInterests: interest && !prev.buyerInterests.includes(interest)
+        ? [interest, ...prev.buyerInterests].slice(0, 3)
+        : prev.buyerInterests,
+    }));
   }, [searchParams]);
 
   useEffect(() => {
