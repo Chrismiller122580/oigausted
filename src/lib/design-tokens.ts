@@ -51,7 +51,7 @@ export const heroCollageImages = [
 ] as const;
 
 export const trustBadges = [
-  { icon: 'star', label: '4.9 promedio' },
+  { icon: 'star', label: 'Registro gratis' },
   { icon: 'check', label: 'Verificados' },
   { icon: 'lock', label: 'Pago protegido' },
   { icon: 'shield', label: 'Garantía OigaGIG' },

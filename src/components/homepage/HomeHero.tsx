@@ -138,7 +138,7 @@ export function HomeHero({ stats }: HomeHeroProps = {}) {
             size="lg"
             className="h-12 w-full sm:w-auto px-6 sm:px-8 rounded-xl border-2 border-white/70 bg-transparent text-white hover:bg-white/10 font-semibold text-sm sm:text-base"
           >
-            <Link href="/para-compradores">Necesito un servicio • Registro gratis</Link>
+            <Link href="/gigs">Necesito un servicio • Registro gratis</Link>
           </Button>
           <Button
             asChild

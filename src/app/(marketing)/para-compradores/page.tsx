@@ -159,7 +159,7 @@ export default async function ParaCompradoresPage() {
               Contrata profesionales locales sin complicaciones
             </h2>
             <p className="mt-3 text-orange-50 text-lg">
-              Compara precios y reseñas, reserva en minutos y paga protegido.
+              Compara precios, reserva en minutos y paga protegido.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <BuyerLandingCTA userState={userState} />

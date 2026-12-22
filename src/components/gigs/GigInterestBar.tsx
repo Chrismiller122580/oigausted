@@ -21,6 +21,8 @@ type Interest = {
   liked: boolean
 }
 
+const MIN_PUBLIC_VIEWS = 10
+
 export function GigInterestStats({
   viewCount = 0,
   likeCount = 0,
@@ -30,18 +32,26 @@ export function GigInterestStats({
   likeCount?: number
   className?: string
 }) {
+  const showLikes = likeCount > 0
+  const showViews = viewCount >= MIN_PUBLIC_VIEWS
+  if (!showLikes && !showViews) return null
+
   return (
     <div className={cn('flex items-center gap-3 text-xs text-muted-foreground', className)}>
-      <span className="inline-flex items-center gap-1" title="Personas a las que les gusta esta idea, antes de contratar">
-        <Heart className="h-3.5 w-3.5 text-rose-500" aria-hidden />
-        <span className="tabular-nums font-medium text-foreground">{formatInterestCount(likeCount)}</span>
-        <span className="hidden sm:inline">les gusta la idea</span>
-      </span>
-      <span className="inline-flex items-center gap-1" title="Veces que se ha visto este servicio">
-        <Eye className="h-3.5 w-3.5 text-sky-600" aria-hidden />
-        <span className="tabular-nums font-medium text-foreground">{formatInterestCount(viewCount)}</span>
-        <span className="hidden sm:inline">vistas</span>
-      </span>
+      {showLikes && (
+        <span className="inline-flex items-center gap-1" title="Personas a las que les gusta esta idea, antes de contratar">
+          <Heart className="h-3.5 w-3.5 text-rose-500" aria-hidden />
+          <span className="tabular-nums font-medium text-foreground">{formatInterestCount(likeCount)}</span>
+          <span className="hidden sm:inline">les gusta la idea</span>
+        </span>
+      )}
+      {showViews && (
+        <span className="inline-flex items-center gap-1" title="Veces que se ha visto este servicio">
+          <Eye className="h-3.5 w-3.5 text-sky-600" aria-hidden />
+          <span className="tabular-nums font-medium text-foreground">{formatInterestCount(viewCount)}</span>
+          <span className="hidden sm:inline">vistas</span>
+        </span>
+      )}
     </div>
   )
 }
@@ -170,9 +180,11 @@ export default function GigInterestBar({
             aria-hidden
           />
           {interest.liked ? 'Le gusta esta idea' : 'Me gusta esta idea'}
-          <span className="tabular-nums text-muted-foreground">
-            {formatInterestCount(interest.likeCount)}
-          </span>
+          {interest.likeCount > 0 && (
+            <span className="tabular-nums text-muted-foreground">
+              {formatInterestCount(interest.likeCount)}
+            </span>
+          )}
         </button>
 
         <button
@@ -184,13 +196,15 @@ export default function GigInterestBar({
           Compartir
         </button>
 
-        <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground ml-1">
-          <Eye className="h-4 w-4 text-sky-600" aria-hidden />
-          <span className="tabular-nums font-medium text-foreground">
-            {formatInterestCount(interest.viewCount)}
+        {interest.viewCount >= MIN_PUBLIC_VIEWS && (
+          <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground ml-1">
+            <Eye className="h-4 w-4 text-sky-600" aria-hidden />
+            <span className="tabular-nums font-medium text-foreground">
+              {formatInterestCount(interest.viewCount)}
+            </span>
+            vistas
           </span>
-          vistas
-        </span>
+        )}
       </div>
       <p className="mt-1.5 text-xs text-muted-foreground">
         Señal de interés pública, antes de contratar. Las reseñas con estrellas aparecen después del servicio.

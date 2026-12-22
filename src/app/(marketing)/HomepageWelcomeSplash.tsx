@@ -32,7 +32,7 @@ const steps = [
     icon: ShieldCheck,
     illustration: '✅',
     title: 'Paga seguro',
-    description: 'Wompi, Nequi, PSE y tarjetas. Con reseñas reales.',
+    description: 'Wompi, Nequi, PSE y tarjetas. Pago protegido.',
     color: 'from-violet-500 to-purple-400',
   },
 ] as const;
@@ -214,7 +214,7 @@ export function HomepageWelcomeSplash() {
               asChild
               className={cn(brandButtonClass, 'h-12 w-full rounded-xl font-semibold shadow-lg')}
             >
-              <Link href="/para-compradores" onClick={dismiss}>
+              <Link href="/gigs" onClick={dismiss}>
                 Registrarme gratis • Buscar servicios
               </Link>
             </Button>

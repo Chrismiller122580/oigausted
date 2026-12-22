@@ -10,6 +10,7 @@ import {
 import type { Prisma } from '@prisma/client';
 import { countAllCountrySellers } from '@/lib/country-stats';
 import { MarketingHomeView } from './MarketingHomeView';
+import { compareBuyerListing, isEnglishTitle } from '@/lib/buyer-ranking';
 
 async function resolvePublicGigWhere(): Promise<Prisma.GigWhereInput> {
   const where = publicGigWhere();
@@ -72,8 +73,11 @@ const loadMarketingHomeData = unstable_cache(
   // Live stats (active gigs only)
   let stats = { gigs: 0, reviews: 0, cities: 0, sellers: 0 };
   try {
-    const [totalGigs, totalReviews, cityAgg, totalSellers] = await Promise.all([
-      prisma.gig.count({ where: publicWhere }),
+    const [listedGigs, totalReviews, cityAgg, totalSellers] = await Promise.all([
+      prisma.gig.findMany({
+        where: publicWhere,
+        select: { title: true },
+      }),
       prisma.review.count(),
       prisma.gig.findMany({
         where: { ...publicWhere, city: { not: null } },
@@ -82,8 +86,9 @@ const loadMarketingHomeData = unstable_cache(
       }),
       prisma.user.count({ where: { role: 'seller', isActive: true } }),
     ]);
+    const listedCount = listedGigs.filter((g) => (g.title || '').trim().length >= 10).length;
     stats = {
-      gigs: totalGigs,
+      gigs: listedCount,
       reviews: totalReviews,
       cities: cityAgg.length,
       sellers: totalSellers,
@@ -118,7 +123,7 @@ const loadMarketingHomeData = unstable_cache(
         AND: [{ imageUrl: { not: null } }, { imageUrl: { not: '' } }],
       },
       orderBy: { createdAt: 'desc' },
-      take: 24,
+      take: 80,
       select: {
         id: true,
         title: true,
@@ -140,6 +145,8 @@ const loadMarketingHomeData = unstable_cache(
     });
     popularGigs = popularGigs
       .filter((g) => (g.title || '').trim().length >= 10)
+      .filter((g) => !isEnglishTitle(g.title))
+      .sort(compareBuyerListing)
       .slice(0, 12);
   } catch (e) {
     console.error('Failed to load popular gigs:', e);

@@ -136,7 +136,7 @@ export function StatsAndPopular({ stats, popularGigs }: StatsAndPopularProps) {
               Populares cerca de ti
             </h2>
             <p className="text-muted-foreground text-sm mt-0.5">
-              Los servicios más contratados esta semana
+              Servicios listos para contratar
             </p>
           </div>
           <div className="hidden sm:flex items-center gap-2">

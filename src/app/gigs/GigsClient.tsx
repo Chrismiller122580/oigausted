@@ -21,7 +21,8 @@ import {
   gigMatchesSearch,
   isNearMeLocation,
 } from "@/lib/search-text";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { compareBuyerListing } from '@/lib/buyer-ranking';
 
 import type { PublicGigListItem } from '@/lib/gig-queries'
 import { buildGigMapPins, groupGigsByCity } from '@/lib/gig-map';
@@ -225,14 +226,19 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
     });
   }, [gigs, userLocation]);
 
+  const listedGigs = useMemo(
+    () => gigs.filter((gig) => (gig.title || '').trim().length >= 10),
+    [gigs],
+  );
+
   const categoryCounts = useMemo(() => {
     const map: Record<string, number> = {};
-    gigs.forEach((gig) => {
+    listedGigs.forEach((gig) => {
       const cat = gig.category || "Sin categoría";
       map[cat] = (map[cat] || 0) + 1;
     });
     return map;
-  }, [gigs]);
+  }, [listedGigs]);
 
   const categoryCarouselRef = useRef<HTMLDivElement>(null);
 
@@ -280,7 +286,7 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
     } else if (sortBy === "newest") {
       result.sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime());
     } else if (!showOnlyNearMe && sortBy === "relevance") {
-      result.sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime());
+      result.sort(compareBuyerListing);
     }
 
     return result;
@@ -585,7 +591,7 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
                       selectedCategory === "Todas" ? "text-emerald-700/80" : "text-slate-500",
                     )}
                   >
-                    {gigs.length}
+                    {listedGigs.length}
                   </div>
                 </button>
 
