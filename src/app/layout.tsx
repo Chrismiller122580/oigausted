@@ -213,6 +213,21 @@ export default async function RootLayout({
           <PwaInstallPrompt />
           <Analytics />
           <SpeedInsights />
+          <Script src="https://www.googletagmanager.com/gtag/js?id=AW-18648901782" strategy="afterInteractive" />
+          <Script id="google-ads-tag" strategy="afterInteractive">{`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+              wait_for_update: 500
+            });
+            gtag('js', new Date());
+            gtag('config', 'AW-18648901782');
+            gtag('config', 'GTM-MPR46TV7');
+          `}</Script>
           <ConsentedGoogleAnalytics />
           <ConsentedGTM />
           <ConsentedMetaPixel />

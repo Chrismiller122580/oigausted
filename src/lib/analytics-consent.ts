@@ -19,5 +19,13 @@ export function hasGoogleAnalyticsConsent(): boolean {
 
 export function setAnalyticsConsent(value: AnalyticsConsent): void {
   localStorage.setItem(ANALYTICS_CONSENT_KEY, value)
+  const granted = value === 'accepted' ? 'granted' : 'denied'
+  const w = window as Window & { gtag?: (...args: unknown[]) => void }
+  w.gtag?.('consent', 'update', {
+    ad_storage: granted,
+    ad_user_data: granted,
+    ad_personalization: granted,
+    analytics_storage: granted,
+  })
   window.dispatchEvent(new Event('analytics-consent-changed'))
 }
