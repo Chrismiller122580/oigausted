@@ -14,6 +14,7 @@ import { getPublicSiteInfo, getSiteUrl } from "@/lib/public-site";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ConsentedGoogleAnalytics from "@/components/analytics/ConsentedGoogleAnalytics";
+import ConsentedGTM from "@/components/analytics/ConsentedGTM";
 import ConsentedMetaPixel from "@/components/analytics/ConsentedMetaPixel";
 import CookieConsent from "@/components/common/CookieConsent";
 import PwaInstallPrompt from "@/components/common/PwaInstallPrompt";
@@ -213,6 +214,7 @@ export default async function RootLayout({
           <Analytics />
           <SpeedInsights />
           <ConsentedGoogleAnalytics />
+          <ConsentedGTM />
           <ConsentedMetaPixel />
         </SessionProviderWrapper>
       </body>
