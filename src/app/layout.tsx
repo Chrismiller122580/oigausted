@@ -15,6 +15,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ConsentedGoogleAnalytics from "@/components/analytics/ConsentedGoogleAnalytics";
 import ConsentedGTM from "@/components/analytics/ConsentedGTM";
+import AdsSignupConversion from "@/components/analytics/AdsSignupConversion";
 import ConsentedMetaPixel from "@/components/analytics/ConsentedMetaPixel";
 import CookieConsent from "@/components/common/CookieConsent";
 import PwaInstallPrompt from "@/components/common/PwaInstallPrompt";
@@ -230,6 +231,7 @@ export default async function RootLayout({
           `}</Script>
           <ConsentedGoogleAnalytics />
           <ConsentedGTM />
+          <AdsSignupConversion />
           <ConsentedMetaPixel />
         </SessionProviderWrapper>
       </body>

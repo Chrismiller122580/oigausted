@@ -12,7 +12,7 @@ import { toast } from 'sonner'
 import { getAuthCallbackUrl } from "@/lib/getAuthCallbackUrl"
 import { Eye, EyeOff } from "lucide-react"
 import { usePlatformConfig } from "@/components/providers/PlatformConfigProvider"
-import { trackEvent } from "@/lib/analytics"
+import { trackEvent, trackGoogleAdsSignup } from "@/lib/analytics"
 import TurnstileWidget from "@/components/security/TurnstileWidget"
 import { BRAND_NAME } from "@/lib/brand"
 import { getCountry, normalizeCountryCode, isComingSoonCountry } from "@/lib/countries"
@@ -150,6 +150,7 @@ function SignUpClient() {
           role: formData.role,
           has_referral: Boolean(refCode),
         })
+        trackGoogleAdsSignup()
         // Keep loading true until navigation so the form doesn't flash back
         if (formData.role === "seller") {
           router.push(getAuthCallbackUrl("/seller"))

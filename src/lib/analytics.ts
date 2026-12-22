@@ -44,3 +44,19 @@ export function trackEvent(name: string, props?: AnalyticsEventProps): void {
 
   trackMetaPixelEvent(name, payload)
 }
+
+
+/** Fires the Google Ads sign-up conversion. Safe to call after a new account is created. */
+export function trackGoogleAdsSignup(): void {
+  if (typeof window === 'undefined') return
+  const w = window as GtagWindow & { dataLayer?: unknown[] }
+  w.dataLayer = w.dataLayer || []
+  if (typeof w.gtag !== 'function') {
+    w.gtag = (...args: unknown[]) => { w.dataLayer?.push(args) }
+  }
+  w.gtag('event', 'conversion', {
+    send_to: 'AW-18648901782/pkgFCODjt9IdEJbRvrxF',
+    value: 1.0,
+    currency: 'USD',
+  })
+}

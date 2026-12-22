@@ -281,6 +281,7 @@ export const authOptions: NextAuthOptions = {
             })
             user.id = newUser.id
             user.role = newUser.role
+            ;(user as { adsSignup?: boolean }).adsSignup = true
 
             import('@/lib/admin-notifications')
               .then(({ notifyAdminsNewSignup }) =>
@@ -332,6 +333,7 @@ export const authOptions: NextAuthOptions = {
         t.role = user.role || "buyer"
         const signInStaffRole = (user as { staffRole?: string | null }).staffRole
         t.staffRole = isStaffRole(signInStaffRole) ? signInStaffRole : undefined
+        if ((user as { adsSignup?: boolean }).adsSignup) t.adsSignup = true
         // Populate profile fields at signin time only (avoids per-request DB in session)
         // If profile edited later, client can refresh session or re-login for instant reflect
         try {
@@ -616,6 +618,7 @@ export const authOptions: NextAuthOptions = {
         su.whatsapp = t.whatsapp
         su.instagram = t.instagram
         su.facebook = t.facebook
+        if (t.adsSignup) (su as { adsSignup?: boolean }).adsSignup = true
         su.city = t.city
         su.latitude = t.latitude
         su.longitude = t.longitude
