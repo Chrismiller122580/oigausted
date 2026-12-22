@@ -150,24 +150,13 @@ export default async function ParaCompradoresPage() {
       title="Encuentra el servicio que necesitas hoy"
       subtitle="Plomeros, limpieza, belleza y más cerca de ti. Registro gratis. Pago seguro con Nequi, PSE o tarjeta."
     >
-      <div className="space-y-16">
-        {/* Hero CTA */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-500 to-orange-600 text-white p-8 sm:p-12">
-          <div className="relative z-10 max-w-xl">
-            <p className="text-orange-100 text-sm font-medium mb-2">Para compradores en Colombia</p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Contrata profesionales locales sin complicaciones
-            </h2>
-            <p className="mt-3 text-orange-50 text-lg">
-              Compara precios, reserva en minutos y paga protegido.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <BuyerLandingCTA userState={userState} />
-            </div>
+      <div className="space-y-12">
+        <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-medium text-orange-600">COP 5.000 de descuento en tu primera compra desde COP 45.000</p>
+            <p className="mt-1 text-zinc-600">Compara precios, reserva en minutos y paga protegido.</p>
           </div>
-          <div className="absolute -right-10 -bottom-10 opacity-20">
-            <Heart className="w-48 h-48" />
-          </div>
+          <BuyerLandingCTA userState={userState} />
         </section>
 
         {/* Popular categories */}
