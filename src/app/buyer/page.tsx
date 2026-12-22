@@ -189,8 +189,29 @@ export default function BuyerDashboard() {
         </div>
 
         {stats.orders === 0 && (
-          <div className="mb-6 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-950 dark:border-orange-900 dark:bg-orange-950/40 dark:text-orange-100">
-            COP 5.000 de descuento en tu primera compra desde COP 45.000.
+          <div className="mb-6 overflow-hidden rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-sm dark:border-orange-900">
+            <div className="grid sm:grid-cols-[180px_1fr] items-stretch">
+              <div className="relative hidden h-full min-h-[140px] sm:block">
+                <Image
+                  src="/promo/welcome-bonus.jpg"
+                  alt=""
+                  fill
+                  className="object-cover"
+                  sizes="180px"
+                  priority
+                />
+              </div>
+              <div className="flex flex-col justify-center gap-3 p-5 sm:p-6">
+                <p className="text-xs font-semibold uppercase tracking-wide text-white/80">Tu primera compra</p>
+                <h2 className="text-xl sm:text-2xl font-bold leading-tight">COP 5.000 de descuento</h2>
+                <p className="text-sm text-white/90">En pedidos desde COP 45.000. Se aplica al pagar.</p>
+                <div>
+                  <Button asChild size="sm" className="bg-white text-orange-800 hover:bg-orange-50">
+                    <Link href="/gigs">Ver servicios</Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
