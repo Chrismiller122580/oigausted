@@ -178,7 +178,7 @@ export default function BuyerDashboard() {
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-orange-50/80 via-background to-slate-50 dark:from-orange-950/25 dark:via-background dark:to-slate-950"
       />
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-6">
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Hola, {userName}</h1>
           <p className="text-muted-foreground mt-2">
@@ -270,7 +270,7 @@ export default function BuyerDashboard() {
               <h3 className="text-2xl font-semibold">Para ti</h3>
               <Link href="/buyer/intereses" className="text-sm text-orange-600 hover:underline">Cambiar intereses</Link>
             </div>
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {suggestions.slice(0, 4).map((g) => (
                 <GigTile key={g.id} gig={g} />
               ))}
@@ -284,7 +284,7 @@ export default function BuyerDashboard() {
               <h3 className="text-2xl font-semibold">Listos para contratar</h3>
               <Link href="/gigs" className="text-sm text-orange-600 hover:underline">Ver todos</Link>
             </div>
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {readyToShow.map((g) => (
                 <GigTile key={g.id} gig={g} />
               ))}
@@ -295,7 +295,7 @@ export default function BuyerDashboard() {
         {saved.length > 0 && (
           <div className="mb-10">
             <h3 className="text-2xl font-semibold mb-4">Guardados</h3>
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {saved.slice(0, 4).map((g) => (
                 <GigTile key={g.id} gig={g} />
               ))}

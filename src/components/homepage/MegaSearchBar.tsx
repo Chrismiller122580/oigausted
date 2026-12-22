@@ -65,7 +65,7 @@ export function MegaSearchBar({
       }}
       className={cn(
         'flex w-full gap-2',
-        isHero ? 'flex-col sm:flex-row' : 'flex-row items-center',
+        'flex-col sm:flex-row sm:items-center',
         className
       )}
       role="search"
@@ -87,13 +87,13 @@ export function MegaSearchBar({
           onChange={(e) => setService(e.target.value)}
           className={cn(
             'pl-9 bg-white dark:bg-slate-900 text-foreground border-slate-200 dark:border-slate-700',
-            isHero ? 'h-12 text-base rounded-xl' : 'h-9 rounded-lg'
+            isHero ? 'h-12 text-base rounded-xl' : 'h-11 sm:h-9 rounded-lg'
           )}
           aria-label="Servicio que necesitas"
         />
       </div>
 
-      <div className={cn('flex gap-2', isHero ? 'flex-col sm:flex-row sm:flex-1' : 'shrink-0')}>
+      <div className={cn('flex gap-2 w-full sm:w-auto', isHero ? 'flex-col sm:flex-row sm:flex-1' : 'flex-col sm:flex-row sm:shrink-0')}>
         <div className="relative flex-1 min-w-[140px]">
           <MapPin
             className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"
@@ -106,7 +106,7 @@ export function MegaSearchBar({
             onChange={(e) => setLocation(e.target.value)}
             className={cn(
               'pl-9 pr-10 bg-white dark:bg-slate-900 text-foreground border-slate-200 dark:border-slate-700',
-              isHero ? 'h-12 text-base rounded-xl' : 'h-9 rounded-lg w-36'
+              isHero ? 'h-12 text-base rounded-xl' : 'h-11 sm:h-9 rounded-lg w-full sm:w-40'
             )}
             aria-label="Ubicación"
           />
@@ -138,7 +138,7 @@ export function MegaSearchBar({
           className={cn(
             brandButtonClass,
             'font-semibold shrink-0',
-            isHero ? 'h-12 px-8 rounded-xl text-base' : 'h-9 rounded-lg'
+            isHero ? 'h-12 px-8 rounded-xl text-base' : 'h-11 sm:h-9 rounded-lg w-full sm:w-auto'
           )}
         >
           {isHero ? (
