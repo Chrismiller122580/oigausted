@@ -86,7 +86,7 @@ const loadMarketingHomeData = unstable_cache(
       }),
       prisma.user.count({ where: { role: 'seller', isActive: true } }),
     ]);
-    const listedCount = listedGigs.filter((g) => (g.title || '').trim().length >= 10).length;
+    const listedCount = listedGigs.filter((g: { title: string | null }) => (g.title || '').trim().length >= 10).length;
     stats = {
       gigs: listedCount,
       reviews: totalReviews,
