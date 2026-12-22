@@ -13,9 +13,9 @@ import {
 } from '@/lib/public-site';
 
 export const metadata = buildPublicPageMetadata({
-  title: 'Para profesionales • Vende tus servicios en OigaGIG',
+  title: 'Para profesionales • Vende tus servicios',
   description:
-    '¿Eres profesional o freelancer en Colombia? Aprende cómo funciona OigaGIG: regístrate gratis, publica tu servicio y recibe pedidos con pagos seguros vía Wompi.',
+    '¿Eres profesional en Colombia? Regístrate gratis, publica tu servicio y recibe pedidos con pagos seguros vía Wompi.',
   path: '/para-profesionales',
   keywords: [
     'vender servicios colombia',

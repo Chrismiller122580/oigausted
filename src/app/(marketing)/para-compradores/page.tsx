@@ -31,7 +31,7 @@ import {
 import { trustBadges } from '@/lib/design-tokens';
 
 export const metadata = buildPublicPageMetadata({
-  title: 'Para compradores • Encuentra y contrata servicios en OigaGIG',
+  title: 'Para compradores • Encuentra y contrata servicios',
   description:
     'Encuentra plomeros, limpieza, belleza y más cerca de ti. Registro gratis, reserva en minutos y paga seguro con Nequi, PSE o tarjeta.',
   path: '/para-compradores',
@@ -59,7 +59,7 @@ const STEPS = [
   {
     step: '1',
     title: 'Busca lo que necesitas',
-    body: 'Elige categoría o ciudad. Ve precios, fotos y reseñas antes de decidir.',
+    body: 'Elige categoría o ciudad. Ve precios, fotos y la ciudad antes de decidir.',
     icon: Search,
   },
   {
@@ -85,7 +85,7 @@ const STEPS = [
 const BENEFITS = [
   { icon: Sparkles, title: 'Gratis para ti', text: 'Crear cuenta y explorar no cuesta nada.' },
   { icon: MapPin, title: 'Cerca de ti', text: 'Servicios locales en Colombia, filtrados por ciudad y mapa.' },
-  { icon: Star, title: 'Reseñas reales', text: 'Mira calificaciones antes de contratar.' },
+  { icon: Star, title: 'COP 5.000 de descuento', text: 'En tu primera compra desde COP 45.000.' },
   { icon: ShieldCheck, title: 'Pago protegido', text: 'El dinero se libera cuando confirmas que el servicio se hizo.' },
   { icon: MessageCircle, title: 'Chat directo', text: 'Habla con el profesional sin intermediarios.' },
   { icon: Clock, title: 'Rápido', text: 'Reserva instantánea en gigs que lo permiten. Sin esperar.' },

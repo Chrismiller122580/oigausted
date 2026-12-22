@@ -28,7 +28,7 @@ export async function generateMetadata({
     ? `${where} | Servicios locales OigaGIG`
     : q
       ? `${q} | Servicios en OigaGIG`
-      : 'Servicios locales en Colombia | OigaGIG'
+      : 'Servicios locales en Colombia'
   const description = where
     ? `Encuentre ${category || 'servicios'} ${city ? `en ${city}` : 'en Colombia'} con profesionales locales, chat en la app y pago seguro con Wompi.`
     : 'Explore gigs de plomería, limpieza, belleza, técnicos y más en Bucaramanga, Bogotá, Medellín, Cali y toda Colombia. Ver el gig primero, comprar cuando esté listo.'
