@@ -157,7 +157,7 @@ export default async function ParaCompradoresPage() {
         ) : (
           <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm font-medium text-orange-600">COP 5.000 de descuento en tu primera compra desde COP 45.000</p>
+              <span className="inline-flex rounded-full bg-yellow-300 px-3 py-1 text-xs font-bold text-zinc-900">COP 5.000 de descuento · desde COP 45.000</span>
               <p className="mt-1 text-zinc-600">Compara precios, reserva en minutos y paga protegido.</p>
             </div>
             <BuyerLandingCTA userState={userState} />

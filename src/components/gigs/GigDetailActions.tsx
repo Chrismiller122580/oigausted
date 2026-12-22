@@ -157,15 +157,15 @@ export default function GigDetailActions({
                 +
               </button>
             </div>
-            <p className="text-lg font-bold text-emerald-700 tabular-nums">
-              ${total.toLocaleString('es-CO')}
+            <p className="text-2xl font-extrabold text-zinc-900 tabular-nums">
+              ${total.toLocaleString('es-CO')} <span className="text-xs font-semibold text-zinc-500">COP</span>
             </p>
           </div>
         </div>
       )}
 
-      <p className="text-sm text-emerald-700 dark:text-emerald-400 font-medium text-center">
-        COP 5.000 de descuento en tu primera compra desde COP 45.000
+      <p className="mx-auto w-fit rounded-full bg-yellow-300 px-3 py-1 text-xs font-bold text-zinc-900">
+        COP 5.000 de descuento · desde COP 45.000
       </p>
       <Button
         onClick={handleBuyNow}

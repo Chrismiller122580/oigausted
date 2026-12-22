@@ -563,9 +563,9 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
                 <button
                   onClick={() => setSelectedCategory("Todas")}
                   className={cn(
-                    "snap-start flex-shrink-0 w-[128px] md:w-[140px] flex flex-col items-center justify-center px-2 py-2.5 rounded-2xl border transition-all duration-200 active:scale-[0.985]",
+                    "snap-start flex-shrink-0 w-[128px] md:w-[140px] flex flex-col items-center justify-center px-2 py-3 min-h-[7.5rem] rounded-2xl border transition-all duration-200 active:scale-[0.985]",
                     selectedCategory === "Todas"
-                      ? "border-[3px] border-emerald-500 bg-emerald-50 text-emerald-950 shadow-md outline outline-2 outline-emerald-300/90 outline-offset-0"
+                      ? "border-[3px] border-orange-600 bg-orange-50 text-orange-950 shadow-md outline outline-2 outline-orange-300/90 outline-offset-0"
                       : "border-[3px] border-transparent bg-white/95 text-slate-800 shadow-sm ring-1 ring-white/40 hover:bg-white hover:shadow-md hover:-translate-y-0.5 dark:bg-white/90 dark:text-slate-900",
                   )}
                 >
@@ -573,14 +573,14 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
                     className={cn(
                       "mb-1.5 flex h-12 w-12 items-center justify-center rounded-xl ring-1 shadow-sm",
                       selectedCategory === "Todas"
-                        ? "bg-white ring-emerald-300"
+                        ? "bg-white ring-orange-300"
                         : "bg-slate-50 ring-slate-200/80",
                     )}
                   >
                     <LayoutGrid
                       className={cn(
                         "h-8 w-8",
-                        selectedCategory === "Todas" ? "text-emerald-700" : "text-slate-500",
+                        selectedCategory === "Todas" ? "text-orange-700" : "text-slate-500",
                       )}
                     />
                   </div>
@@ -588,7 +588,7 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
                   <div
                     className={cn(
                       "text-[11px] mt-0.5",
-                      selectedCategory === "Todas" ? "text-emerald-700/80" : "text-slate-500",
+                      selectedCategory === "Todas" ? "text-orange-700/80" : "text-slate-500",
                     )}
                   >
                     {listedGigs.length}
@@ -604,9 +604,9 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
                       className={cn(
-                        "snap-start flex-shrink-0 w-[128px] md:w-[140px] flex flex-col items-center justify-center px-2 py-2.5 rounded-2xl transition-all duration-200 active:scale-[0.985]",
+                        "snap-start flex-shrink-0 w-[128px] md:w-[140px] flex flex-col items-center justify-center px-2 py-3 min-h-[7.5rem] rounded-2xl transition-all duration-200 active:scale-[0.985]",
                         isActive
-                          ? "border-[3px] border-emerald-500 bg-emerald-50 text-emerald-950 shadow-md outline outline-2 outline-emerald-300/90 outline-offset-0"
+                          ? "border-[3px] border-orange-600 bg-orange-50 text-orange-950 shadow-md outline outline-2 outline-orange-300/90 outline-offset-0"
                           : "border-[3px] border-transparent bg-white/95 text-slate-800 shadow-sm ring-1 ring-white/40 hover:bg-white hover:shadow-md hover:-translate-y-0.5 dark:bg-white/90 dark:text-slate-900",
                       )}
                       title={cat}
@@ -620,7 +620,7 @@ export default function GigsClient({ initialGigs }: GigsClientProps) {
                       <div
                         className={cn(
                           "text-[11px] mt-0.5",
-                          isActive ? "text-emerald-700/80" : "text-slate-500",
+                          isActive ? "text-orange-700/80" : "text-slate-500",
                         )}
                       >
                         {count}

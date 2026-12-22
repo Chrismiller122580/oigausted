@@ -55,7 +55,7 @@ export function BuyerCaptureForm() {
 
   return (
     <form onSubmit={onSubmit} className="rounded-3xl border border-orange-200 bg-orange-50 p-5 sm:p-6">
-      <p className="text-sm font-medium text-orange-700">COP 5.000 de descuento en tu primera compra desde COP 45.000</p>
+      <span className="inline-flex rounded-full bg-yellow-300 px-3 py-1 text-xs font-bold text-zinc-900">COP 5.000 de descuento · desde COP 45.000</span>
       <h2 className="mt-1 text-xl font-bold text-zinc-900">Dinos qué necesitas y te contactamos</h2>
       <p className="mt-1 text-sm text-zinc-600">Elige el servicio, tu ciudad y tu WhatsApp. Luego creas la cuenta gratis.</p>
 

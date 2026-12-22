@@ -206,8 +206,9 @@ export default function GigCard({
       <CardContent className="pb-2 sm:pb-3">
         <p className="text-muted-foreground line-clamp-2 sm:line-clamp-3 mb-3 sm:mb-4">{gig.description}</p>
         <div className="flex justify-between items-center gap-2 flex-wrap">
-          <span className="text-xl sm:text-2xl font-bold text-orange-700 dark:text-orange-400 tabular-nums">
+          <span className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tabular-nums tracking-tight">
             ${gig.price.toLocaleString("es-CO")}
+            <span className="ml-1 text-xs font-semibold text-zinc-500 align-middle">COP</span>
           </span>
           <div className="flex items-center gap-2 flex-wrap justify-end">
             {distanceKm !== undefined && (

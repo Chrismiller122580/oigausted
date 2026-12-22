@@ -6,7 +6,7 @@ import { colombianCitiesLegacy } from '@/lib/colombia-cities';
 
 /** WCAG AA–safe orange (≥4.5:1 with white text). */
 export const brand = {
-  orange: '#C2410C',
+  orange: '#EA580C',
   orangeHover: '#9A3412',
   trustGreen: '#10B981',
   accentYellow: '#EAB308',
@@ -16,7 +16,7 @@ export const brand = {
 
 /** Shared Tailwind classes for primary CTAs (buttons with white label text). */
 export const brandButtonClass =
-  'bg-orange-800 hover:bg-orange-900 text-white dark:bg-orange-700 dark:hover:bg-orange-800';
+  'bg-orange-600 hover:bg-orange-700 text-white dark:bg-orange-600 dark:hover:bg-orange-500';
 
 export const colombianCities = colombianCitiesLegacy;
 

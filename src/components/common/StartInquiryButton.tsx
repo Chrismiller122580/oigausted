@@ -60,7 +60,7 @@ export default function StartInquiryButton({
       type="button"
       variant={variant}
       size={size}
-      className={`${fullWidth ? 'w-full' : ''} ${className || ''}`.trim()}
+      className={`${fullWidth ? 'w-full' : ''} bg-[#25D366] text-white hover:bg-[#1ebe5d] border-transparent ${className || ''}`.trim()}
       onClick={handleClick}
       disabled={loading}
     >
