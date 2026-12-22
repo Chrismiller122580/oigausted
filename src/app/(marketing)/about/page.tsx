@@ -18,7 +18,7 @@ const OFFICE_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encod
 export const metadata = buildPublicPageMetadata({
   title: 'Nosotros • Sobre OigaGIG',
   description:
-    'OigaGIG es el marketplace de servicios locales en Colombia. Oficina en Carrera 27 # 37-33, Bucaramanga, Santander.',
+    'OigaGIG nació en un café de Zapatoca. Conecta oficios y talentos de Colombia con quien los necesita, con chat y pagos locales. Oficina en Bucaramanga.',
   path: '/about',
   keywords: [
     'sobre oigagig',
@@ -70,44 +70,54 @@ export default async function AboutPage() {
       />
 
       <div className="prose prose-zinc dark:prose-invert max-w-none">
-        <section className="mb-10">
-          <h2 className="text-2xl font-semibold mb-3">Nuestra misión</h2>
-          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            En {site.siteName} creemos que la confianza se construye de persona a persona. Por eso
-            creamos un espacio donde colombianos pueden encontrar y ofrecer servicios locales — sin
-            intermediarios innecesarios, con pagos seguros y comunicación directa.
+        <section className="mb-10 space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <h2 className="text-2xl font-semibold text-foreground mb-3">Cómo empezó</h2>
+          <p>
+            En un café pequeño de Zapatoca vimos cómo se mueve un pueblo en la mañana. Entran y salen
+            los vecinos. Alguien necesita un plomero. Otro conoce a quien arregla techos. Una señora
+            cose casi cualquier cosa si uno pregunta a la persona correcta. Un joven que espera el bus
+            hace domicilios si la ruta le sirve. Nada de eso estaba anunciado. Vivía en a quién ya conocías.
+          </p>
+          <p>
+            Ese era el patrón. En Colombia, si quieres algo, tienes que conocer a alguien. Los oficios
+            estaban en todas partes. Lo que faltaba era una forma de encontrarlos sin pertenecer ya al círculo correcto.
+          </p>
+          <p>
+            No era una idea nueva para nosotros. Llevábamos años recorriendo pueblos en busca de lo que
+            la gente hacía. Pedíamos por teléfono, sin ver más que fotos de WhatsApp. Luego buscábamos
+            quién lo enviara, o manejábamos dos horas de ida y cuatro de vuelta. Cada viaje terminaba igual.
+            Algo bueno existía, y casi nadie fuera de ese pueblo iba a encontrarlo.
+          </p>
+          <p>Siempre supimos que nos tocaba a nosotros arreglarlo.</p>
+        </section>
+
+        <section className="mb-10 space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <h2 className="text-2xl font-semibold text-foreground mb-3">El puente</h2>
+          <p>
+            {site.siteName} empezó como un puente. El perfil es de la persona, no de una ficha de producto,
+            porque en Colombia la confianza empieza por una cara y un nombre. Verificación. Chat dentro de
+            la plataforma. Y pagos que se sienten locales, los que la gente ya usa, para que quien vende
+            en un pueblo sienta que le paga alguien de su propia comunidad, no una app extranjera.
+          </p>
+          <p>
+            Lo primero fue simple. Colombianos con un oficio o un talento, publicando lo que saben hacer.
+            Las categorías se dejaron abiertas a propósito. Si se puede hacer, cabe. La lista creció con la gente.
+          </p>
+          <p>
+            Después vino lo difícil. Los vendedores querían compradores, y no estábamos trayendo suficientes.
+            La oferta fue fácil. La demanda es el trabajo de verdad, y sigue siéndolo. Hoy {site.siteName} está buscando compradores.
           </p>
         </section>
 
-        <section className="mb-10">
-          <h2 className="text-2xl font-semibold mb-3">¿Por qué OigaGIG?</h2>
-          <ul className="space-y-2 text-zinc-600 dark:text-zinc-400 list-disc pl-5">
-            <li>
-              <strong>Gente real:</strong> perfiles, reseñas y calificaciones verificadas después de
-              cada servicio.
-            </li>
-            <li>
-              <strong>Hecho para Colombia:</strong> pagos con Wompi, Nequi, PSE y ciudades de todo
-              el país.
-            </li>
-            <li>
-              <strong>Directo y simple:</strong> publica o contrata en minutos, chatea y acuerda sin
-              vueltas.
-            </li>
-            <li>
-              <strong>Lanzamiento reciente:</strong> estamos creciendo con los primeros vendedores y
-              compradores — ¡únete desde el inicio!
-            </li>
-          </ul>
-        </section>
-
-        <section className="mb-10">
-          <h2 className="text-2xl font-semibold mb-3">Para quién es</h2>
-          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            <strong>Compradores</strong> que buscan limpieza, transporte, diseño, comida, reparaciones
-            y cientos de servicios más. <strong>Vendedores</strong> y freelancers que quieren ganar
-            plata extra o montar su negocio con visibilidad local.
+        <section className="mb-10 space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <h2 className="text-2xl font-semibold text-foreground mb-3">Para qué existe</h2>
+          <p>
+            La meta nunca fue un marketplace ordenado. Era esto. Que cualquiera pueda armar su propio
+            negocio, un segundo ingreso, o el ingreso que se multiplica. Una tejedora de un pueblo de
+            montaña vendiendo en Bogotá. Un técnico en Bucaramanga reservado por alguien que nunca habría
+            sabido su nombre. Un local que cualquier colombiano puede abrir sin salir de su casa.
           </p>
+          <p>El café no inventó el problema. Solo lo hizo imposible de ignorar.</p>
         </section>
       </div>
 
